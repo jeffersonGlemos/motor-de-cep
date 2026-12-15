@@ -1,0 +1,89 @@
+{
+  "cep": "04538133",
+  "conferido": true,
+  "resultado": {
+    "bairro": "Itaim Bibi",
+    "cidade": "São Paulo",
+    "complemento": "de 3253 ao fim - lado ímpar",
+    "logradouro": "Avenida Brigadeiro Faria Lima",
+    "tipo": "endereco",
+    "uf": "SP"
+  },
+  "passos": [
+    {
+      "tecnica": "Lacunas com Huffman",
+      "descricao": "Acha no Elias-Fano das cabeças o bloco de 64 CEPs onde ele está e soma as lacunas desde o 1º CEP do bloco até chegar nele: a posição no bloco é a linha.",
+      "bytesLidos": {
+        "valor": 56,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "RLE ou bitpack",
+      "descricao": "Lê na linha o número da rua (ocorrência), o do complemento (corridas+ocorrência) e o do bairro (corridas+ocorrência+variável).",
+      "bytesLidos": {
+        "valor": 221,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "Faixas de município",
+      "descricao": "Acha a faixa de CEPs que contém este e, com ela, o município.",
+      "bytesLidos": {
+        "valor": 110,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "Front-coding e Huffman",
+      "descricao": "Decodifica a rua palavra por palavra e o complemento, o bairro e a cidade letra por letra, cada um a partir do início do seu bloco no dicionário.",
+      "bytesLidos": {
+        "valor": 333,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "mmap",
+      "descricao": "Tudo foi lido direto do arquivo mapeado na memória: o sistema trouxe só 41 das 412 páginas de 16 KB do arquivo.",
+      "bytesLidos": {
+        "valor": 0,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    }
+  ]
+}

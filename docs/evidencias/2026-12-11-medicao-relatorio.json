@@ -1,0 +1,606 @@
+{
+  "ceps": 1209314,
+  "ceps_gerais": 10392,
+  "divergencias": 0,
+  "etapas": [
+    {
+      "bytes": 77038769,
+      "id": "csv"
+    },
+    {
+      "bytes": 43919368,
+      "id": "dicionario",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4837288,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 22257328,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 6245248,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 5635616,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 4837296,
+          "secao": "município"
+        },
+        {
+          "bytes": 106552,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 32585288,
+      "id": "front-coding",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4837288,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 12004984,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 5639696,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 5201752,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 4837296,
+          "secao": "município"
+        },
+        {
+          "bytes": 64232,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 29476104,
+      "id": "huffman",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4837288,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 9194440,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 5429448,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 5129128,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 4837296,
+          "secao": "município"
+        },
+        {
+          "bytes": 48464,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 28344096,
+      "id": "palavras",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4837288,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 8161440,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 5355368,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 5104200,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 4837296,
+          "secao": "município"
+        },
+        {
+          "bytes": 48464,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 12137704,
+      "id": "rle-bitpack",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4081472,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 6152904,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 968232,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 856064,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 32792,
+          "secao": "município"
+        },
+        {
+          "bytes": 46200,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 9326600,
+      "id": "elias-fano",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 1270368,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 6152904,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 968232,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 856064,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 32792,
+          "secao": "município"
+        },
+        {
+          "bytes": 46200,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 9258792,
+      "id": "faixas",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 1261272,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 6127056,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 967880,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 806976,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 46200,
+          "secao": "nomes dos municípios"
+        },
+        {
+          "bytes": 49368,
+          "secao": "faixas"
+        }
+      ]
+    }
+  ],
+  "faixas": 5882,
+  "formatos": [
+    {
+      "coluna": "logradouro",
+      "formato": "bitpack"
+    },
+    {
+      "coluna": "complemento",
+      "formato": "esparso"
+    },
+    {
+      "coluna": "bairro",
+      "formato": "RLE"
+    }
+  ],
+  "linhas": 1198922,
+  "maquina": {
+    "cpu": "Apple M4",
+    "memoria_bytes": 17179869184,
+    "modelo": "Mac16,10",
+    "so": "Darwin 27.2.0",
+    "tamanho_pagina": 16384
+  },
+  "rastros": [
+    {
+      "cep": "01310100",
+      "paginas": 28,
+      "passos": [
+        {
+          "bytes": 72,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 128,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 144,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 216,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Bela Vista",
+        "cidade": "São Paulo",
+        "complemento": "de 612 a 1510 - lado par",
+        "logradouro": "Avenida Paulista",
+        "tipo": "endereco",
+        "uf": "SP"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "01001000",
+      "paginas": 28,
+      "passos": [
+        {
+          "bytes": 32,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 72,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 144,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 191,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Sé",
+        "cidade": "São Paulo",
+        "complemento": "lado ímpar",
+        "logradouro": "Praça da Sé",
+        "tipo": "endereco",
+        "uf": "SP"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "04538133",
+      "paginas": 34,
+      "passos": [
+        {
+          "bytes": 104,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 112,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 144,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 246,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Itaim Bibi",
+        "cidade": "São Paulo",
+        "complemento": "de 3253 ao fim - lado ímpar",
+        "logradouro": "Avenida Brigadeiro Faria Lima",
+        "tipo": "endereco",
+        "uf": "SP"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "22021001",
+      "paginas": 31,
+      "passos": [
+        {
+          "bytes": 32,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 144,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 144,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 196,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Copacabana",
+        "cidade": "Rio de Janeiro",
+        "complemento": "de 1662 a 2172 - lado par",
+        "logradouro": "Avenida Atlântica",
+        "tipo": "endereco",
+        "uf": "RJ"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "60165121",
+      "paginas": 29,
+      "passos": [
+        {
+          "bytes": 40,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 128,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 144,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 167,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Mucuripe",
+        "cidade": "Fortaleza",
+        "complemento": "de 3500/3501 ao fim",
+        "logradouro": "Avenida Beira Mar",
+        "tipo": "endereco",
+        "uf": "CE"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "41192005",
+      "paginas": 27,
+      "passos": [
+        {
+          "bytes": 32,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 104,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 152,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 144,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Narandiba",
+        "cidade": "Salvador",
+        "complemento": "",
+        "logradouro": "Avenida Edgard Santos",
+        "tipo": "endereco",
+        "uf": "BA"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "91170200",
+      "paginas": 28,
+      "passos": [
+        {
+          "bytes": 56,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 88,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 152,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 185,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Rubem Berta",
+        "cidade": "Porto Alegre",
+        "complemento": "",
+        "logradouro": "Rua dos Maias",
+        "tipo": "endereco",
+        "uf": "RS"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "81495010",
+      "paginas": 29,
+      "passos": [
+        {
+          "bytes": 32,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 88,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 152,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 208,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Caximba",
+        "cidade": "Curitiba",
+        "complemento": "",
+        "logradouro": "Rua Francisca Beralde Paolini",
+        "tipo": "endereco",
+        "uf": "PR"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "37800000",
+      "paginas": 7,
+      "passos": [
+        {
+          "bytes": 16,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 136,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 35,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "cidade": "Guaxupé",
+        "tipo": "faixa",
+        "uf": "MG"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "01310101",
+      "paginas": 8,
+      "passos": [
+        {
+          "bytes": 72,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 144,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 17,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "cidade": "São Paulo",
+        "tipo": "faixa",
+        "uf": "SP"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "00000000",
+      "paginas": 2,
+      "passos": [
+        {
+          "bytes": 8,
+          "tecnica": "Elias-Fano"
+        },
+        {
+          "bytes": 128,
+          "tecnica": "Faixas de município"
+        }
+      ],
+      "resultado": {
+        "tipo": "inexistente"
+      },
+      "tamanhoPagina": 16384
+    }
+  ],
+  "tamanho_arquivo": 9258792,
+  "tempo": {
+    "csv": {
+      "consultas": 300,
+      "media": 14835254,
+      "p50": 15458209,
+      "p90": 24940875,
+      "p99": 27366125
+    },
+    "motor": {
+      "consultas": 200000,
+      "media": 850,
+      "media_lote": 802,
+      "p50": 833,
+      "p90": 1125,
+      "p99": 1417
+    }
+  }
+}

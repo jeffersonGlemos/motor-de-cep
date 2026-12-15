@@ -1,0 +1,17 @@
+dicionario         43919368 bytes
+front-coding       32585288 bytes
+huffman            29506808 bytes
+palavras           28148760 bytes
+rle-bitpack        11246888 bytes
+elias-fano          8435784 bytes
+faixas              8413032 bytes
+ocorrencia          7558312 bytes
+lacunas             6973768 bytes
+lacunas-contexto      6750280 bytes
+contexto            6740232 bytes
+conferência: 1209314 CEPs, 0 divergências
+motor: {"consultas":200000,"media":877,"media_lote":875,"p50":875,"p90":1084,"p99":1334}
+memória: {"carga_ms":317,"consultas":200000,"media":55,"media_lote":42,"media_lote_esteira":18,"memoria_bytes":29184951,"p50":42,"p90":125,"p99":208}
+conferência em memória: 0 divergências
+csv: {"consultas":300,"media":14760330,"p50":15128291,"p90":24854917,"p99":27246667}
+relatório: /Volumes/Trabalho/dados/opencep/saida/relatorio.json

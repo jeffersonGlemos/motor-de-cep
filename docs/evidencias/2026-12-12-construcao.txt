@@ -1,0 +1,8 @@
+Construção do arquivo .cep, 2026-12-12, commit 29d1780.
+Máquina: Apple M4, carga média antes: { 13.37 14.78 13.10 }.
+preparo (v1.zip → ceps.tsv + municipios.tsv, preparar_opencep.py): 15.06 s, pico 0.94 GB
+construção 1 (ceps.tsv → base.cep, cep construir, 1 núcleo): 7.79 s, pico 1.08 GB
+construção 2 (ceps.tsv → base.cep, cep construir, 1 núcleo): 6.77 s, pico 1.11 GB
+construção 3 (ceps.tsv → base.cep, cep construir, 1 núcleo): 21.68 s, pico 1.03 GB
+tamanho: 6740232 bytes
+igual byte a byte ao /Volumes/Trabalho/dados/opencep/saida/base.cep

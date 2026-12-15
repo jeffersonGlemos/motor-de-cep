@@ -1,0 +1,54 @@
+{
+  "maquina": "Linux 7.2.12-orbstack-00394-gbecdd6130068 aarch64, 10 núcleos",
+  "gerador": "wrk debian/4.1.0-3+b2 [epoll] Copyright ",
+  "conexoes": 256,
+  "segundos": 8,
+  "repeticoes": 3,
+  "rodadas": [
+    {
+      "nucleos": 1,
+      "nucleosGerador": 9,
+      "reqPorSegundo": 468265,
+      "p50Ns": 514000,
+      "p99Ns": 1060000,
+      "respostasNao2xx": 0,
+      "pipeline16ReqPorSegundo": 1455448,
+      "rodadasReqPorSegundo": [
+        199638,
+        468265,
+        469057
+      ]
+    },
+    {
+      "nucleos": 2,
+      "nucleosGerador": 8,
+      "reqPorSegundo": 678784,
+      "p50Ns": 281000,
+      "p99Ns": 2000000,
+      "respostasNao2xx": 0,
+      "pipeline16ReqPorSegundo": 2279546,
+      "rodadasReqPorSegundo": [
+        678784,
+        668680,
+        714465
+      ]
+    },
+    {
+      "nucleos": 4,
+      "nucleosGerador": 6,
+      "reqPorSegundo": 693442,
+      "p50Ns": 177000,
+      "p99Ns": 3620000,
+      "respostasNao2xx": 0,
+      "pipeline16ReqPorSegundo": 2102530,
+      "rodadasReqPorSegundo": [
+        857947,
+        693442,
+        348357
+      ]
+    }
+  ],
+  "commit": "29d1780",
+  "data": "2026-12-12",
+  "cargaHospedeiroAntes": 23.58
+}

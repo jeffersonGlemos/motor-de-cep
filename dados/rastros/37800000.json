@@ -1,0 +1,71 @@
+{
+  "cep": "37800000",
+  "conferido": true,
+  "resultado": {
+    "cidade": "Guaxupé",
+    "tipo": "faixa",
+    "uf": "MG"
+  },
+  "passos": [
+    {
+      "tecnica": "Lacunas com Huffman",
+      "descricao": "Procura o CEP no bloco de lacunas onde ele estaria: ele não tem linha própria.",
+      "bytesLidos": {
+        "valor": 62,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "Faixas de município",
+      "descricao": "Busca binária nas 5.882 faixas: o CEP cai na faixa de Guaxupé/MG.",
+      "bytesLidos": {
+        "valor": 103,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "Front-coding e Huffman",
+      "descricao": "Decodifica o nome da cidade no dicionário de municípios.",
+      "bytesLidos": {
+        "valor": 42,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "mmap",
+      "descricao": "Tudo foi lido direto do arquivo mapeado na memória: o sistema trouxe só 10 das 412 páginas de 16 KB do arquivo.",
+      "bytesLidos": {
+        "valor": 0,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    }
+  ]
+}

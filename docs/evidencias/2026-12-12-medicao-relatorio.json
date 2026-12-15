@@ -1,0 +1,753 @@
+{
+  "ceps": 1209314,
+  "ceps_gerais": 10392,
+  "divergencias": 0,
+  "etapas": [
+    {
+      "bytes": 77038769,
+      "id": "csv"
+    },
+    {
+      "bytes": 43919368,
+      "id": "dicionario",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4837288,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 22257328,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 6245248,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 5635616,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 4837296,
+          "secao": "município"
+        },
+        {
+          "bytes": 106552,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 32585288,
+      "id": "front-coding",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4837288,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 12004984,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 5639696,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 5201752,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 4837296,
+          "secao": "município"
+        },
+        {
+          "bytes": 64232,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 29506808,
+      "id": "huffman",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4837288,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 9194448,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 5429456,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 5129136,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 4837296,
+          "secao": "município"
+        },
+        {
+          "bytes": 79144,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 28148760,
+      "id": "palavras",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4837288,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 7985056,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 5320872,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 5089064,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 4837296,
+          "secao": "município"
+        },
+        {
+          "bytes": 79144,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 11246888,
+      "id": "rle-bitpack",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 4081472,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 5692096,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 842544,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 555400,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 17304,
+          "secao": "município"
+        },
+        {
+          "bytes": 58032,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 8435784,
+      "id": "elias-fano",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 1270368,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 5692096,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 842544,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 555400,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 17304,
+          "secao": "município"
+        },
+        {
+          "bytes": 58032,
+          "secao": "nomes dos municípios"
+        }
+      ]
+    },
+    {
+      "bytes": 8413032,
+      "id": "faixas",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 1261272,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 5675920,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 839432,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 528968,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 58032,
+          "secao": "nomes dos municípios"
+        },
+        {
+          "bytes": 49368,
+          "secao": "faixas"
+        }
+      ]
+    },
+    {
+      "bytes": 7558312,
+      "id": "ocorrencia",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 1261272,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 4947152,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 773584,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 468864,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 58032,
+          "secao": "nomes dos municípios"
+        },
+        {
+          "bytes": 49368,
+          "secao": "faixas"
+        }
+      ]
+    },
+    {
+      "bytes": 6973768,
+      "id": "lacunas",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 676728,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 4947152,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 773584,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 468864,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 58032,
+          "secao": "nomes dos municípios"
+        },
+        {
+          "bytes": 49368,
+          "secao": "faixas"
+        }
+      ]
+    },
+    {
+      "bytes": 6750280,
+      "id": "lacunas-contexto",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 453240,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 4947152,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 773584,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 468864,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 58032,
+          "secao": "nomes dos municípios"
+        },
+        {
+          "bytes": 49368,
+          "secao": "faixas"
+        }
+      ]
+    },
+    {
+      "bytes": 6740232,
+      "id": "contexto",
+      "secoes": [
+        {
+          "bytes": 40,
+          "secao": "cabeçalho"
+        },
+        {
+          "bytes": 453240,
+          "secao": "chaves"
+        },
+        {
+          "bytes": 4947152,
+          "secao": "logradouro"
+        },
+        {
+          "bytes": 763536,
+          "secao": "complemento"
+        },
+        {
+          "bytes": 468864,
+          "secao": "bairro"
+        },
+        {
+          "bytes": 58032,
+          "secao": "nomes dos municípios"
+        },
+        {
+          "bytes": 49368,
+          "secao": "faixas"
+        }
+      ]
+    }
+  ],
+  "faixas": 5882,
+  "formatos": [
+    {
+      "coluna": "logradouro",
+      "formato": "ocorrência"
+    },
+    {
+      "coluna": "complemento",
+      "formato": "corridas+ocorrência"
+    },
+    {
+      "coluna": "bairro",
+      "formato": "corridas+ocorrência+variável"
+    }
+  ],
+  "linhas": 1198922,
+  "maquina": {
+    "cpu": "Apple M4",
+    "memoria_bytes": 17179869184,
+    "modelo": "Mac16,10",
+    "so": "Darwin 27.2.0",
+    "tamanho_pagina": 16384
+  },
+  "rastros": [
+    {
+      "cep": "01310100",
+      "paginas": 39,
+      "passos": [
+        {
+          "bytes": 70,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 177,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 110,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 309,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Bela Vista",
+        "cidade": "São Paulo",
+        "complemento": "de 612 a 1510 - lado par",
+        "logradouro": "Avenida Paulista",
+        "tipo": "endereco",
+        "uf": "SP"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "01001000",
+      "paginas": 34,
+      "passos": [
+        {
+          "bytes": 24,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 80,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 110,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 228,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Sé",
+        "cidade": "São Paulo",
+        "complemento": "lado ímpar",
+        "logradouro": "Praça da Sé",
+        "tipo": "endereco",
+        "uf": "SP"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "04538133",
+      "paginas": 41,
+      "passos": [
+        {
+          "bytes": 56,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 221,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 110,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 333,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Itaim Bibi",
+        "cidade": "São Paulo",
+        "complemento": "de 3253 ao fim - lado ímpar",
+        "logradouro": "Avenida Brigadeiro Faria Lima",
+        "tipo": "endereco",
+        "uf": "SP"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "22021001",
+      "paginas": 44,
+      "passos": [
+        {
+          "bytes": 87,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 236,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 106,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 329,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Copacabana",
+        "cidade": "Rio de Janeiro",
+        "complemento": "de 1662 a 2172 - lado par",
+        "logradouro": "Avenida Atlântica",
+        "tipo": "endereco",
+        "uf": "RJ"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "60165121",
+      "paginas": 47,
+      "passos": [
+        {
+          "bytes": 52,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 299,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 106,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 316,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Mucuripe",
+        "cidade": "Fortaleza",
+        "complemento": "de 3500/3501 ao fim",
+        "logradouro": "Avenida Beira Mar",
+        "tipo": "endereco",
+        "uf": "CE"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "41192005",
+      "paginas": 41,
+      "passos": [
+        {
+          "bytes": 59,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 232,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 106,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 221,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Narandiba",
+        "cidade": "Salvador",
+        "complemento": "",
+        "logradouro": "Avenida Edgard Santos",
+        "tipo": "endereco",
+        "uf": "BA"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "91170200",
+      "paginas": 43,
+      "passos": [
+        {
+          "bytes": 59,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 253,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 106,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 246,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Rubem Berta",
+        "cidade": "Porto Alegre",
+        "complemento": "",
+        "logradouro": "Rua dos Maias",
+        "tipo": "endereco",
+        "uf": "RS"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "81495010",
+      "paginas": 44,
+      "passos": [
+        {
+          "bytes": 61,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 177,
+          "tecnica": "RLE ou bitpack"
+        },
+        {
+          "bytes": 103,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 301,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "bairro": "Caximba",
+        "cidade": "Curitiba",
+        "complemento": "",
+        "logradouro": "Rua Francisca Beralde Paolini",
+        "tipo": "endereco",
+        "uf": "PR"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "37800000",
+      "paginas": 10,
+      "passos": [
+        {
+          "bytes": 62,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 103,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 42,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "cidade": "Guaxupé",
+        "tipo": "faixa",
+        "uf": "MG"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "01310101",
+      "paginas": 9,
+      "passos": [
+        {
+          "bytes": 71,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 110,
+          "tecnica": "Faixas de município"
+        },
+        {
+          "bytes": 61,
+          "tecnica": "Front-coding e Huffman"
+        }
+      ],
+      "resultado": {
+        "cidade": "São Paulo",
+        "tipo": "faixa",
+        "uf": "SP"
+      },
+      "tamanhoPagina": 16384
+    },
+    {
+      "cep": "00000000",
+      "paginas": 2,
+      "passos": [
+        {
+          "bytes": 8,
+          "tecnica": "Lacunas com Huffman"
+        },
+        {
+          "bytes": 94,
+          "tecnica": "Faixas de município"
+        }
+      ],
+      "resultado": {
+        "tipo": "inexistente"
+      },
+      "tamanhoPagina": 16384
+    }
+  ],
+  "tamanho_arquivo": 6740232,
+  "tempo": {
+    "csv": {
+      "consultas": 300,
+      "media": 14760330,
+      "p50": 15128291,
+      "p90": 24854917,
+      "p99": 27246667
+    },
+    "memoria": {
+      "carga_ms": 317,
+      "consultas": 200000,
+      "media": 55,
+      "media_lote": 42,
+      "media_lote_esteira": 18,
+      "memoria_bytes": 29184951,
+      "p50": 42,
+      "p90": 125,
+      "p99": 208
+    },
+    "motor": {
+      "consultas": 200000,
+      "media": 877,
+      "media_lote": 875,
+      "p50": 875,
+      "p90": 1084,
+      "p99": 1334
+    }
+  }
+}

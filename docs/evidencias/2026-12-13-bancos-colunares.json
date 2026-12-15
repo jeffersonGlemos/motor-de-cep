@@ -1,0 +1,99 @@
+{
+  "data": "2026-12-13",
+  "commit": "4fddca6",
+  "comando": "motor/scripts/bench/colunares.sh",
+  "maquina": "Apple M4 (Mac16,10), Docker (OrbStack); mesmo CSV do medir.sh",
+  "repeticao": {
+    "linhas": 1209314,
+    "colunas": {
+      "logradouro": {
+        "bytesTotal": 23926688,
+        "bytesDistintos": 14855759,
+        "distintos": 641058,
+        "maisRepetido": "",
+        "vezes": 10392
+      },
+      "complemento": {
+        "bytesTotal": 3429069,
+        "bytesDistintos": 1188342,
+        "distintos": 54890,
+        "maisRepetido": "",
+        "vezes": 1012040
+      },
+      "bairro": {
+        "bytesTotal": 17733563,
+        "bytesDistintos": 659228,
+        "distintos": 34761,
+        "maisRepetido": "Centro",
+        "vezes": 51613
+      },
+      "cidade": {
+        "bytesTotal": 12600381,
+        "bytesDistintos": 64695,
+        "distintos": 5295,
+        "maisRepetido": "São Paulo",
+        "vezes": 57719
+      },
+      "uf": {
+        "bytesTotal": 2418628,
+        "bytesDistintos": 54,
+        "distintos": 27,
+        "maisRepetido": "SP",
+        "vezes": 331743
+      }
+    },
+    "cidadesMT": 23401,
+    "saoPaulo": 57719
+  },
+  "postgres": {
+    "versao": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "total": 136503296,
+    "tabela": 109248512,
+    "indice": 27189248,
+    "paginas": 13336,
+    "mediaLinhaBytes": 82,
+    "mediaDadosBytes": 58
+  },
+  "duckdb": {
+    "versao": "2.0.1",
+    "semIndice": {
+      "bytes": 22818816,
+      "consultas": 18000,
+      "p50Ns": 1118666,
+      "p99Ns": 2229334,
+      "mediaNs": 1195905
+    },
+    "comChavePrimaria": {
+      "bytes": 52965376,
+      "consultas": 18000,
+      "p50Ns": 222792,
+      "p99Ns": 394000,
+      "mediaNs": 238053
+    }
+  },
+  "clickhouse": {
+    "versao": "25.8.33.6",
+    "tabelas": {
+      "ceps_lc": {
+        "linhas": 1209314,
+        "bytesNoDisco": 20362222,
+        "comprimido": 20311503,
+        "descomprimido": 40886543
+      },
+      "ceps": {
+        "linhas": 1209314,
+        "bytesNoDisco": 20377477,
+        "comprimido": 20373679,
+        "descomprimido": 69782802
+      }
+    },
+    "benchmark": {
+      "consultas": 5000,
+      "qps": 849.652,
+      "mediaNs": 1176952,
+      "p50Ns": 1000000,
+      "p99Ns": 2000000,
+      "resolucaoPercentis": "1 ms"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+cep servir no Linux (OrbStack, 10 núcleos aarch64 do Apple M4), loopback, 2026-12-12, commit 6ace42c.
+Servidor preso aos núcleos 0..T-1 e gerador aos demais (taskset). wrk 4.1.0 (epoll), 256 conexões keep-alive, 8 s,
+CEPs sorteados entre os existentes (motor/scripts: lista de 100 mil); pipeline 16 = examples/carga_http.rs, 6 s.
+Roteiro: motor/scripts/bench/bench.sh e aleatorio.lua.
+
+=== servidor 1 núcleo(s), gerador em 9 núcleos
+wrk 256 conexões: 462824.66 req/s, p50 508.00us, p99 1.08ms 
+pipeline 16:      9 threads × 4 conexões, pipeline 16: 1638073 req/s (9829680 respostas, 9830080 com 200)
+=== servidor 2 núcleo(s), gerador em 8 núcleos
+wrk 256 conexões: 784922.05 req/s, p50 278.00us, p99 1.48ms 
+pipeline 16:      8 threads × 4 conexões, pipeline 16: 2833970 req/s (17003984 respostas, 17004288 com 200)
+=== servidor 4 núcleo(s), gerador em 6 núcleos
+wrk 256 conexões: 908759.01 req/s, p50 154.00us, p99 3.29ms 
+pipeline 16:      6 threads × 4 conexões, pipeline 16: 2548409 req/s (15296544 respostas, 15296768 com 200)
+=== servidor 5 núcleo(s), gerador em 5 núcleos
+wrk 256 conexões: 776153.76 req/s, p50 143.00us, p99 3.24ms 
+pipeline 16:      5 threads × 4 conexões, pipeline 16: 2302471 req/s (13815472 respostas, 13815616 com 200)

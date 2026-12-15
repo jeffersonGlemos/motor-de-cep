@@ -1,0 +1,11 @@
+dicionario         43919368 bytes
+front-coding       32585288 bytes
+huffman            29476104 bytes
+palavras           28344096 bytes
+rle-bitpack        12137704 bytes
+elias-fano          9326600 bytes
+faixas              9258792 bytes
+conferência: 1209314 CEPs, 0 divergências
+motor: {"consultas":200000,"media":850,"media_lote":802,"p50":833,"p90":1125,"p99":1417}
+csv: {"consultas":300,"media":14835254,"p50":15458209,"p90":24940875,"p99":27366125}
+relatório: /Volumes/Trabalho/dados/opencep/saida/relatorio.json

@@ -1,0 +1,14 @@
+cep servir medido com k6 v2.4.0 (grafana/k6, linux/arm64), 2026-12-12, commit 87cb75b.
+OrbStack, 10 núcleos do Apple M4. Servidor num contêiner preso aos núcleos 0..T-1 (--cpuset-cpus),
+k6 noutro contêiner nos demais, mesma rede (loopback). 256 VUs, 15 s, CEPs sorteados entre os
+existentes, check de status 200 e de "cidade" no corpo. Roteiro: motor/scripts/bench/k6.js.
+Resumos completos: 2026-12-12-k6-servidor-{1,2,4}-nucleo.json.
+
+servidor 1 núcleo, k6 em 9: 78.335 req/s; med 0,86 ms, p90 3,51 ms, p99 8,63 ms; 100% checks (1.175.979 req)
+servidor 2 núcleos, k6 em 8: 38.235 req/s; med 1,75 ms, p90 7,46 ms, p99 19,7 ms; 100% checks
+servidor 4 núcleos, k6 em 6: 43.873 req/s; med 1,68 ms, p90 7,11 ms, p99 17,6 ms; 100% checks
+
+Uso de CPU numa 4ª rodada (servidor 1 núcleo, docker stats aos 8 s): servidor 41% de 1 núcleo,
+k6 568% (5,7 núcleos); essa rodada deu 48.037 req/s. O k6 satura antes do servidor: os números
+acima são o teto do k6 nesta máquina, não do servidor. Com wrk, nas mesmas condições, o mesmo
+servidor de 1 núcleo fez 462.825 req/s (2026-12-12-servidor-http-linux.txt).

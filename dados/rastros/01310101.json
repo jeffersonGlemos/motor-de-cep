@@ -1,0 +1,71 @@
+{
+  "cep": "01310101",
+  "conferido": true,
+  "resultado": {
+    "cidade": "São Paulo",
+    "tipo": "faixa",
+    "uf": "SP"
+  },
+  "passos": [
+    {
+      "tecnica": "Lacunas com Huffman",
+      "descricao": "Procura o CEP no bloco de lacunas onde ele estaria: ele não tem linha própria.",
+      "bytesLidos": {
+        "valor": 71,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "Faixas de município",
+      "descricao": "Busca binária nas 5.882 faixas: o CEP cai na faixa de São Paulo/SP.",
+      "bytesLidos": {
+        "valor": 110,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "Front-coding e Huffman",
+      "descricao": "Decodifica o nome da cidade no dicionário de municípios.",
+      "bytesLidos": {
+        "valor": 61,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "tecnica": "mmap",
+      "descricao": "Tudo foi lido direto do arquivo mapeado na memória: o sistema trouxe só 9 das 412 páginas de 16 KB do arquivo.",
+      "bytesLidos": {
+        "valor": 0,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Site do projeto no GitHub Pages nativo (Jekyll), a partir da pasta docs/.
+# No GitHub: Settings → Pages → Build and deployment → Deploy from a branch → <branch> /docs.
+title: Motor de CEP
+description: >-
+  Todos os 1.209.314 CEPs do Brasil num arquivo de 6,7 MB, consultado em nanossegundos,
+  com estruturas de dados no lugar de um banco de dados.
+lang: pt-BR
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-readme-index
+  - jekyll-optional-front-matter
+  - jekyll-github-metadata
+
+color_scheme: dark
+search_enabled: true
+search:
+  heading_level: 3
+  button: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "Voltar ao topo"
+footer_content: >-
+  Código sob a licença MIT. Dados de CEP: © Correios, obtidos pelo projeto
+  <a href="https://github.com/SeuAliado/OpenCEP">OpenCEP</a>; a base não é distribuída aqui.
+
+relative_links:
+  enabled: true
+  collections: false
+
+# O índice da pasta (README.md) é para quem navega no GitHub; no site, a página inicial é index.md.
+exclude:
+  - README.md

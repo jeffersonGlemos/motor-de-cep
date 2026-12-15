@@ -1,0 +1,208 @@
+{
+  "etapas": [
+    {
+      "id": "csv",
+      "titulo": "CSV original",
+      "explicacao": "O ponto de partida: uma linha de texto por CEP, com rua, complemento, bairro, cidade e UF escritos por extenso. É o que a maioria importa num banco de dados.",
+      "exemplo": "01310100;Avenida Paulista;de 612 a 1510 - lado par;Bela Vista;São Paulo;SP",
+      "tamanhoDepois": {
+        "valor": 77038769,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "dicionario",
+      "titulo": "Colunas com dicionário",
+      "explicacao": "Cada coluna é guardada separada, e cada texto distinto vira um número que aponta para uma lista única. Os 1.198.922 CEPs com rua usam só 641.057 nomes de rua diferentes.",
+      "exemplo": "\"Avenida Paulista\" → nº 49.103 da lista de ruas",
+      "tamanhoDepois": {
+        "valor": 43919368,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "front-coding",
+      "titulo": "Front-coding",
+      "explicacao": "Os nomes ficam em ordem alfabética, e cada nome guarda só quanto aproveita do anterior e o pedaço que muda. A cada 16 nomes, um vai inteiro, para a leitura poder começar dali.",
+      "exemplo": "\"Rua Doutor Abdalla Dualibi\" depois de \"Rua Doutor Abadie Faria Rosa\" → (13, \"dalla Dualibi\")",
+      "tamanhoDepois": {
+        "valor": 32585288,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "huffman",
+      "titulo": "Huffman",
+      "explicacao": "Os nomes usam só 114 símbolos diferentes, e uns aparecem muito mais que outros. Cada símbolo vira um código de tamanho variável: os comuns ganham poucos bits, os raros ganham mais. O mesmo vale para os números do front-coding.",
+      "exemplo": "\"a\" → 3 bits, \"e\" → 4 bits, espaço → 3 bits; \"Y\" → 12 bits, \"X\" → 12 bits; antes, 8 bits cada",
+      "tamanhoDepois": {
+        "valor": 29506808,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "palavras",
+      "titulo": "Huffman por palavra",
+      "explicacao": "Os 641.057 nomes de rua são combinações de 137.335 palavras. Cada palavra vira um código de Huffman, e o texto dela fica uma vez só, num vocabulário onde o código de cada letra depende da letra anterior. Onde a palavra não ganha (cidades), continua o Huffman por letra.",
+      "exemplo": "\"de\" → 4 bits, \"Rua\" → 5 bits; \"Avenida\" (9 bits) + \"Paulista\" (13 bits) = 22 bits para \"Avenida Paulista\", contra 128 em texto",
+      "tamanhoDepois": {
+        "valor": 28148760,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "rle-bitpack",
+      "titulo": "RLE ou bitpack, por coluna",
+      "explicacao": "Cada coluna escolhe a compressão que a deixa menor. Se o mesmo valor se repete em CEPs seguidos, guarda-se o valor e onde a corrida começa (corridas); se não, cada número usa só os bits de que precisa (bitpack); se quase todo CEP tem o mesmo valor, só as exceções são guardadas (esparso). Os números mais citados ganham uma tabela curta, com menos bits.",
+      "exemplo": "bairro: Plano Diretor Sul em 2.119 CEPs seguidos → uma corrida só; rua: 20 bits por CEP, não 32; complemento: só 197.274 CEPs têm, os demais nem ocupam espaço",
+      "tamanhoDepois": {
+        "valor": 11246888,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "elias-fano",
+      "titulo": "Elias-Fano",
+      "explicacao": "A lista ordenada de 1.198.922 CEPs vira uma parte baixa de 6 bits por CEP e uma parte alta em unário, perto do mínimo teórico de bits. E dá para achar um CEP sem descompactar nada.",
+      "exemplo": "01310100 → parte alta 20.470 (em unário) + parte baixa 20 (6 bits)",
+      "tamanhoDepois": {
+        "valor": 8435784,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "faixas",
+      "titulo": "Faixas de município",
+      "explicacao": "CEPs seguidos da mesma cidade formam uma faixa: 5.882 faixas cobrem o Brasil. Com elas, o município sai da faixa, e os CEPs gerais de cidades pequenas deixam de ter linha própria.",
+      "exemplo": "01001-000 a 05999-899 → São Paulo/SP (49.300 CEPs numa faixa só)",
+      "tamanhoDepois": {
+        "valor": 8413032,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "ocorrencia",
+      "titulo": "Ruas na ordem dos CEPs",
+      "explicacao": "535.961 ruas aparecem num CEP só. Com a lista de ruas na ordem em que elas surgem nos CEPs, a linha de uma rua nova não precisa guardar número: ele é a quantidade de ruas novas antes dela. Basta 1 bit por linha dizendo \"nova\"; só as 557.865 linhas que repetem uma rua guardam o número.",
+      "exemplo": "01310-000 Avenida Paulista: rua nova → 1 bit; 01310-100, a mesma rua → guarda o nº 1.449",
+      "tamanhoDepois": {
+        "valor": 7558312,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "lacunas",
+      "titulo": "Lacunas com Huffman",
+      "explicacao": "Em vez do CEP, guarda-se quanto ele anda desde o anterior. +10 em 23%, +1 em 22%, +2 em 20% dos CEPs: cada lacuna vira um código de Huffman de poucos bits. A cada 64 CEPs um vai inteiro, para a busca começar dali.",
+      "exemplo": "01312-010 → 01312-020: lacuna de 10 → 2 bits; média de 4,5 bits por CEP, contra 32 de um número inteiro",
+      "tamanhoDepois": {
+        "valor": 6973768,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "lacunas-contexto",
+      "titulo": "Lacunas pelo contexto",
+      "explicacao": "Depois de um passo de 10, vem outro de 10 em 76% das vezes; depois de 1, outro de 1 em 73%. Em vez de uma tabela de Huffman só, há 8, e a de cada lacuna é escolhida pela lacuna anterior: o que é previsível custa menos bits. O índice dos blocos também fica num Elias-Fano.",
+      "exemplo": "média de 4,5 → 3,0 bits por CEP",
+      "tamanhoDepois": {
+        "valor": 6750280,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "contexto",
+      "titulo": "Previsão pelo vizinho",
+      "explicacao": "O que dá para deduzir não precisa ser guardado. Nos complementos, \"de 691/692\" vira \"de 691\" + uma marca: o 692 é sempre o número anterior + 1.",
+      "exemplo": "\"de 691/692 a 1398/1399\" → \"de 691⁺ a 1398⁺\"",
+      "tamanhoDepois": {
+        "valor": 6740232,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    }
+  ]
+}

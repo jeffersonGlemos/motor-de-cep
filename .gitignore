@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+motor/target/
+
+# Base baixada e gerada pelo ./reproduzir.sh (dados dos Correios, fora do repositório).
+dados-opencep/
+dados-cnefe2022/
+
+# Arquivos locais de ferramentas de desenvolvimento.
+.claude/
+.remember/
+*.local.md

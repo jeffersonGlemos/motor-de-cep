@@ -1,0 +1,328 @@
+{
+  "maquina": "Apple M4 (Mac16,10), bancos em contêiner Docker",
+  "metodo": "o mesmo CSV em todos; tempo de uma consulta por CEP, uma de cada vez, com CEPs sorteados: PostgreSQL pelo cliente em Rust (mediana), DuckDB dentro do processo pelo Python (mediana, inclui a chamada do Python), ClickHouse pelo clickhouse-benchmark (média, porque os percentis dele são arredondados em 1 ms)",
+  "evidencia": "docs/evidencias/2026-12-13-bancos-colunares.json",
+  "linhas": {
+    "valor": 1209314,
+    "unidade": "ceps",
+    "conferido": true,
+    "origem": {
+      "commit": "4fddca6",
+      "comando": "motor/scripts/bench/colunares.sh",
+      "data": "2026-12-13",
+      "fonte": "medicao"
+    }
+  },
+  "textoTotal": {
+    "valor": 60108329,
+    "unidade": "bytes",
+    "conferido": true,
+    "origem": {
+      "commit": "4fddca6",
+      "comando": "motor/scripts/bench/colunares.sh",
+      "data": "2026-12-13",
+      "fonte": "medicao"
+    }
+  },
+  "textoDistinto": {
+    "valor": 16768078,
+    "unidade": "bytes",
+    "conferido": true,
+    "origem": {
+      "commit": "4fddca6",
+      "comando": "motor/scripts/bench/colunares.sh",
+      "data": "2026-12-13",
+      "fonte": "medicao"
+    }
+  },
+  "repetidos": [
+    {
+      "texto": "SP",
+      "coluna": "UF",
+      "vezes": {
+        "valor": 331743,
+        "unidade": "ceps",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "texto": "São Paulo",
+      "coluna": "cidade",
+      "vezes": {
+        "valor": 57719,
+        "unidade": "ceps",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "texto": "Centro",
+      "coluna": "bairro",
+      "vezes": {
+        "valor": 51613,
+        "unidade": "ceps",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "texto": "MT",
+      "coluna": "UF",
+      "vezes": {
+        "valor": 23401,
+        "unidade": "ceps",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      }
+    }
+  ],
+  "postgres": {
+    "versao": "17.12",
+    "total": {
+      "valor": 136503296,
+      "unidade": "bytes",
+      "conferido": true,
+      "origem": {
+        "commit": "4fddca6",
+        "comando": "motor/scripts/bench/colunares.sh",
+        "data": "2026-12-13",
+        "fonte": "medicao"
+      }
+    },
+    "tabela": {
+      "valor": 109248512,
+      "unidade": "bytes",
+      "conferido": true,
+      "origem": {
+        "commit": "4fddca6",
+        "comando": "motor/scripts/bench/colunares.sh",
+        "data": "2026-12-13",
+        "fonte": "medicao"
+      }
+    },
+    "indice": {
+      "valor": 27189248,
+      "unidade": "bytes",
+      "conferido": true,
+      "origem": {
+        "commit": "4fddca6",
+        "comando": "motor/scripts/bench/colunares.sh",
+        "data": "2026-12-13",
+        "fonte": "medicao"
+      }
+    },
+    "linhaMedia": {
+      "valor": 82,
+      "unidade": "bytes",
+      "conferido": true,
+      "origem": {
+        "commit": "4fddca6",
+        "comando": "motor/scripts/bench/colunares.sh",
+        "data": "2026-12-13",
+        "fonte": "medicao"
+      }
+    },
+    "dadosMedia": {
+      "valor": 58,
+      "unidade": "bytes",
+      "conferido": true,
+      "origem": {
+        "commit": "4fddca6",
+        "comando": "motor/scripts/bench/colunares.sh",
+        "data": "2026-12-13",
+        "fonte": "medicao"
+      }
+    }
+  },
+  "itens": [
+    {
+      "id": "postgres",
+      "tipo": "linhas",
+      "titulo": "PostgreSQL 17.12",
+      "descricao": "por linhas, com chave primária no CEP",
+      "tamanho": {
+        "valor": 136503296,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      },
+      "consulta": {
+        "valor": 84708,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "duckdb-pk",
+      "tipo": "colunas",
+      "titulo": "DuckDB 2.0.1",
+      "descricao": "por colunas, com chave primária no CEP",
+      "tamanho": {
+        "valor": 52965376,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      },
+      "consulta": {
+        "valor": 222792,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "duckdb",
+      "tipo": "colunas",
+      "titulo": "DuckDB 2.0.1",
+      "descricao": "por colunas, sem índice",
+      "tamanho": {
+        "valor": 22818816,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      },
+      "consulta": {
+        "valor": 1118666,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "clickhouse",
+      "tipo": "colunas",
+      "titulo": "ClickHouse 25.8",
+      "descricao": "por colunas, ordenado pelo CEP",
+      "tamanho": {
+        "valor": 20377477,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      },
+      "consulta": {
+        "valor": 1176952,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "4fddca6",
+          "comando": "motor/scripts/bench/colunares.sh",
+          "data": "2026-12-13",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "motor",
+      "tipo": "motor",
+      "titulo": "Motor de CEP",
+      "descricao": "lendo direto do arquivo (mmap)",
+      "tamanho": {
+        "valor": 6740232,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "consulta": {
+        "valor": 875,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "memoria",
+      "tipo": "motor",
+      "titulo": "Motor em memória",
+      "descricao": "a base inteira descompactada na RAM",
+      "tamanho": {
+        "valor": 29184951,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "consulta": {
+        "valor": 42,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    }
+  ]
+}

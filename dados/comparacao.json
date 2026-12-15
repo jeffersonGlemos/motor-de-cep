@@ -1,0 +1,114 @@
+{
+  "maquina": "Apple M4 (Mac16,10), 16 GB de memória, macOS (Darwin 27.2.0)",
+  "metodo": "os mesmos CEPs sorteados em todas as opções; mediana de 200.000 consultas em cada modo do motor, 20.000 no banco e 300 no CSV, depois de aquecer; banco: PostgreSQL 17.12 em contêiner Docker, tabela com chave primária no CEP, consultado pela rede local do contêiner; tamanho do banco = tabela + índice",
+  "itens": [
+    {
+      "id": "csv",
+      "titulo": "CSV",
+      "descricao": "O arquivo CSV, lido linha a linha até achar o CEP.",
+      "tamanho": {
+        "valor": 77038769,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "consultaP50": {
+        "valor": 15128291,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "banco",
+      "titulo": "Banco de dados",
+      "descricao": "A base importada no PostgreSQL, com índice no CEP, consultada pela rede local.",
+      "tamanho": {
+        "valor": 136503296,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "consultaP50": {
+        "valor": 84708,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "motor",
+      "titulo": "Motor de CEP",
+      "descricao": "O arquivo compacto mapeado na memória (mmap) e lido direto, sem carregar nada antes.",
+      "tamanho": {
+        "valor": 6740232,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "consultaP50": {
+        "valor": 875,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "memoria",
+      "titulo": "Motor em memória",
+      "descricao": "O mesmo arquivo, descompactado uma vez na abertura (317 ms, 29 MB de RAM) num arranjo feito para o cache do processador.",
+      "tamanho": {
+        "valor": 6740232,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "consultaP50": {
+        "valor": 42,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    }
+  ]
+}

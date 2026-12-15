@@ -1,0 +1,161 @@
+{
+  "versaoBase": "OpenCEP 2.0.1 (base dos Correios reunida pelo projeto OpenCEP, licença MIT), de julho de 2024",
+  "totalCeps": {
+    "valor": 1209314,
+    "unidade": "ceps",
+    "conferido": true,
+    "origem": {
+      "commit": "996f192",
+      "comando": "motor/scripts/medir.sh",
+      "data": "2026-12-12",
+      "fonte": "medicao"
+    }
+  },
+  "totalFaixas": {
+    "valor": 5882,
+    "unidade": "faixas",
+    "conferido": true,
+    "origem": {
+      "commit": "996f192",
+      "comando": "motor/scripts/medir.sh",
+      "data": "2026-12-12",
+      "fonte": "medicao"
+    }
+  },
+  "divergencias": {
+    "valor": 0,
+    "unidade": "ceps",
+    "conferido": true,
+    "origem": {
+      "commit": "996f192",
+      "comando": "motor/scripts/medir.sh",
+      "data": "2026-12-12",
+      "fonte": "medicao"
+    }
+  },
+  "tamanhoArquivo": {
+    "valor": 6740232,
+    "unidade": "bytes",
+    "conferido": true,
+    "origem": {
+      "commit": "996f192",
+      "comando": "motor/scripts/medir.sh",
+      "data": "2026-12-12",
+      "fonte": "medicao"
+    }
+  },
+  "secoes": [
+    {
+      "id": "logradouro",
+      "titulo": "Ruas",
+      "descricao": "Os nomes das ruas no dicionário e o número da rua de cada CEP.",
+      "bytes": {
+        "valor": 4947152,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "complemento",
+      "titulo": "Complementos",
+      "descricao": "\"lado par\", \"de 612 a 1510\" e afins, só onde existem.",
+      "bytes": {
+        "valor": 763536,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "bairro",
+      "titulo": "Bairros",
+      "descricao": "Os nomes dos bairros e as corridas de CEPs seguidos no mesmo bairro.",
+      "bytes": {
+        "valor": 468864,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "chaves",
+      "titulo": "CEPs",
+      "descricao": "A lista dos CEPs, guardada como o passo de um para o seguinte.",
+      "bytes": {
+        "valor": 453240,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "nomes dos municípios",
+      "titulo": "Cidades",
+      "descricao": "Os nomes das 5.570 cidades, uma vez cada.",
+      "bytes": {
+        "valor": 58032,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "faixas",
+      "titulo": "Faixas de município",
+      "descricao": "Onde começa e termina cada faixa de CEPs de uma cidade.",
+      "bytes": {
+        "valor": 49368,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "id": "cabeçalho",
+      "titulo": "Cabeçalho",
+      "descricao": "Versão do formato e técnicas ligadas.",
+      "bytes": {
+        "valor": 40,
+        "unidade": "bytes",
+        "conferido": true,
+        "origem": {
+          "commit": "996f192",
+          "comando": "motor/scripts/medir.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "maquina": "Linux aarch64 (OrbStack, no mesmo Apple M4 da comparação), 10 núcleos",
+  "metodo": "wrk debian/4.1.0-3+b2 [epoll], 256 conexões abertas, 8 s por rodada, mediana de 3 rodadas; servidor e gerador em núcleos separados da mesma máquina (taskset), pelo loopback; cada requisição pede um CEP sorteado da base",
+  "evidencia": "docs/evidencias/2026-12-12-api-http-linux.json",
+  "rodadas": [
+    {
+      "nucleos": 1,
+      "nucleosGerador": 9,
+      "reqPorSegundo": {
+        "valor": 468265,
+        "unidade": "req/s",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "p50": {
+        "valor": 514000,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "p99": {
+        "valor": 1060000,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "pipeline": {
+        "valor": 1455448,
+        "unidade": "req/s",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "nucleos": 2,
+      "nucleosGerador": 8,
+      "reqPorSegundo": {
+        "valor": 678784,
+        "unidade": "req/s",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "p50": {
+        "valor": 281000,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "p99": {
+        "valor": 2000000,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "pipeline": {
+        "valor": 2279546,
+        "unidade": "req/s",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    },
+    {
+      "nucleos": 4,
+      "nucleosGerador": 6,
+      "reqPorSegundo": {
+        "valor": 693442,
+        "unidade": "req/s",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "p50": {
+        "valor": 177000,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "p99": {
+        "valor": 3620000,
+        "unidade": "ns",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      },
+      "pipeline": {
+        "valor": 2102530,
+        "unidade": "req/s",
+        "conferido": true,
+        "origem": {
+          "commit": "29d1780",
+          "comando": "motor/scripts/bench/bench.sh",
+          "data": "2026-12-12",
+          "fonte": "medicao"
+        }
+      }
+    }
+  ]
+}

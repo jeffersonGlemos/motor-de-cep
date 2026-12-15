@@ -1,0 +1,22 @@
+cep servir: API HTTP (GET /cep/<8 dígitos>) sobre o modo em memória (src/servidor.rs)
+Máquina: Apple M4 (4 núcleos P + 6 E), macOS; servidor e gerador de carga na MESMA máquina, por loopback.
+Arquivo: /Volumes/Trabalho/dados/opencep/saida/base.cep (6.740.232 B). Carga do servidor: ~370-440 ms, 29 MB.
+CEPs sorteados entre os 1.209.314 da base (todas as respostas 200).
+
+Gerador leve (examples/carga_http.rs), 6 s cada:
+  servidor 1 thread,  2 threads × 1 conexão, pipeline 16:  961.059 req/s
+  servidor 2 threads, 2 threads × 1 conexão, pipeline 16:  957.684 req/s
+  servidor 4 threads, 4 threads × 1 conexão, pipeline 16: 1.400.311 req/s
+  servidor 4 threads, 4 threads × 1 conexão, sem pipeline:   144.374 req/s
+  servidor 4 threads, 4 threads × 16 conexões, sem pipeline: 142.593 req/s
+  CPU sem pipeline: servidor 76%, gerador 115% (de 1000%): nenhum dos dois satura; o limite é a
+  ida e volta pelo TCP de loopback do macOS (~29 µs com 4 requisições em voo).
+
+oha 1.17.0, 256 conexões, 8 s, sem pipeline:
+  servidor 1 thread:  136.407 req/s, p50 1,82 ms, p99 3,13 ms
+  servidor 4 threads: 135.437 req/s, p50 1,82 ms, p99 3,26 ms
+  (o oha ocupa a maior parte da CPU; vazão por núcleo do servidor só aparece com o gerador leve)
+
+Conclusão: 1 núcleo do servidor responde ~960 mil req/s quando as chamadas de sistema são
+amortizadas (pipeline); sem pipeline, o teto aqui é o loopback do macOS, não o motor. Uma medida
+de vários núcleos sem pipeline precisa do gerador em outra máquina (ou Linux com epoll).
