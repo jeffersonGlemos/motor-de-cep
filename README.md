@@ -1,60 +1,150 @@
-# Motor de CEP
+<p align="center">
+  <img src="docs/imagens/banner.jpg" alt="O mapa do Brasil feito de pontos de luz, um por CEP, convergindo para um pequeno cubo: a base inteira num arquivo compacto" width="100%">
+</p>
 
-**Todos os 1.209.314 CEPs do Brasil num arquivo de 6,7 MB, consultado em nanossegundos, com estruturas de dados no lugar de um banco de dados.**
+<h1 align="center">Motor de CEP</h1>
 
-Um motor de CEP em Rust e uma página interativa que explica como ele funciona: o caminho de uma busca, quanto cada técnica economiza e a comparação com um CSV e com o PostgreSQL.
+<p align="center">
+  <strong>Todos os 1.209.314 CEPs do Brasil num arquivo de 6,7 MB, consultado em nanossegundos.</strong><br>
+  Estruturas de dados no lugar de um banco de dados, com cada número medido e um comando que reproduz tudo.
+</p>
 
-📖 **Documentação e página interativa:** o site do projeto, gerado pelo GitHub Pages a partir de [`docs/`](docs/index.md).
+<p align="center">
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-motor%20e%20API-f2b134?logo=rust&logoColor=white&labelColor=1b1f27">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-página-f2b134?logo=typescript&logoColor=white&labelColor=1b1f27">
+  <img alt="Licença MIT" src="https://img.shields.io/badge/licença-MIT-f2b134?labelColor=1b1f27">
+  <img alt="CEPs" src="https://img.shields.io/badge/CEPs-1.209.314-f2b134?labelColor=1b1f27">
+  <img alt="Arquivo" src="https://img.shields.io/badge/arquivo-6%2C7%20MB-f2b134?labelColor=1b1f27">
+  <img alt="Divergências" src="https://img.shields.io/badge/divergências-0-f2b134?labelColor=1b1f27">
+</p>
 
-| | Motor de CEP | PostgreSQL 17 | CSV |
-| :-- | --: | --: | --: |
-| Tamanho | **6,7 MB** | 136,5 MB | 77,0 MB |
-| Consulta (mediana) | **875 ns** do arquivo · **42 ns** em memória | 84,7 µs | 15 ms |
+<p align="center">
+  <a href="docs/comecar.md">🚀 Reproduzir</a> ·
+  <a href="docs/arquitetura/index.md">🧩 Arquitetura</a> ·
+  <a href="docs/benchmarks/README.md">📊 Benchmarks</a> ·
+  <a href="docs/apresentacao/index.md">🎬 Apresentação</a> ·
+  <a href="docs/dados-e-direitos.md">⚖️ Dados e direitos</a>
+</p>
 
-Também: API HTTP própria com **468 mil requisições por segundo** num núcleo (Linux, wrk). Os 1.209.314 CEPs conferem com a base, com 0 divergências. Método, comandos e evidências estão em [`docs/benchmarks/`](docs/benchmarks/README.md).
+---
 
-## Reproduzir
+## ✨ Em números
+
+| | Tamanho | Consulta (mediana) |
+| :-- | --: | --: |
+| 🟡 **Motor, lendo o arquivo** (mmap) | **6,7 MB** | **875 ns** |
+| 🟡 **Motor, base em memória** | 29,2 MB de RAM | **42 ns** |
+| 🐘 PostgreSQL 17 (tabela + índice) | 136,5 MB | 84,7 µs |
+| 🦆 DuckDB com chave primária | 53,0 MB | 223 µs |
+| 🦆 DuckDB sem índice | 22,8 MB | 1,12 ms |
+| 🏠 ClickHouse (MergeTree) | 20,4 MB | 1,18 ms ¹ |
+| 📄 CSV | 77,0 MB | 15 ms |
+
+**20× menor** que o PostgreSQL e, em memória, **2.017× mais rápido**. A API HTTP própria responde **468 mil requisições por segundo** com 1 núcleo (Linux, wrk). Cada um dos 1.209.314 CEPs é lido de volta e comparado com a base original: **0 divergências**.
+
+<sub>¹ Média do clickhouse-benchmark. Medido num Apple M4; método, comandos e arquivos de evidência em <a href="docs/benchmarks/README.md">benchmarks</a>.</sub>
+
+## 🔎 Como uma busca acontece
+
+<p align="center">
+  <img src="docs/imagens/pagina-consulta.jpg" alt="Página interativa: a consulta do CEP 01310-100 mostra Avenida Paulista e os cinco passos da busca, que leem 666 bytes de um arquivo de 6,7 MB" width="560">
+</p>
+
+A página interativa mostra o caminho de cada consulta: para achar a Avenida Paulista, o motor lê **666 bytes** de um arquivo de 6,7 MB, cerca de 0,01% da base. Cada passo diz qual técnica foi usada e quantos bytes ela leu.
+
+## 🧠 Por que cabe em 6,7 MB
+
+<p align="center">
+  <img src="docs/imagens/linhas-colunas.jpg" alt="À esquerda, uma pilha de linhas repetidas de tabela; à direita, as mesmas informações em poucas colunas com dicionário" width="720">
+</p>
+
+Um banco de dados por linhas guarda cada CEP como uma linha completa: "SP" aparece 331 mil vezes, "São Paulo" 57 mil, "Centro" 51 mil. **72% do texto da base é repetição.** O motor guarda cada coluna separada e escolhe uma técnica para cada uma:
+
+| Técnica | O que faz |
+| :-- | :-- |
+| 📚 **Dicionário** | Cada texto distinto é guardado uma vez; a linha guarda só um número. |
+| ✂️ **Front-coding e Huffman** | Nomes em ordem guardam só o que muda; letras comuns viram códigos de poucos bits. |
+| 🧮 **RLE, bitpack e corridas** | Cada coluna usa a compressão que a deixa menor. |
+| 🪜 **Elias-Fano e lacunas** | A lista de CEPs vira os saltos de um para o seguinte, a cerca de 3 bits por CEP. |
+| 🗺️ **Faixas de município** | A cidade sai da faixa de CEPs, sem precisar de coluna própria. |
+| 🗂️ **mmap** | O arquivo é lido no lugar, sem copiar e sem carregar a base inteira. |
+
+Nada é resumido: rua, complemento, bairro, cidade e UF de todos os CEPs estão no arquivo. Os detalhes estão em [formato do arquivo](docs/arquitetura/formato-do-arquivo.md).
+
+## ⚡ Por que é tão rápido
+
+<p align="center">
+  <img src="docs/imagens/cache.jpg" alt="Um processador com um pacote de dados entrando direto na memória cache" width="720">
+</p>
+
+- **Rust do começo ao fim:** compilado para a máquina, sem coletor de lixo e sem pausas.
+- **Sem copiar dados:** a resposta sai direto das fatias de bytes do arquivo mapeado.
+- **Feito para o cache do processador:** no modo em memória, cada CEP ocupa uma linha de 6 bytes, com um índice de bits e uma busca em lote com prefetch. Detalhes em [modo em memória](docs/arquitetura/modo-em-memoria.md).
+
+```mermaid
+flowchart LR
+    A["OpenCEP 2.0.1<br/>(dados dos Correios)"] --> B["preparar<br/>TSV"]
+    B --> C["cep construir<br/>arquivo .cep de 6,7 MB"]
+    C --> D["cep buscar<br/>875 ns, direto do arquivo"]
+    C --> E["cep servir<br/>29 MB em memória, API HTTP"]
+    C --> F["conferência<br/>0 divergências"]
+```
+
+## 🚀 Reproduzir
 
 ```sh
 ./reproduzir.sh              # baixa o OpenCEP, constrói, confere, mede e gera os dados da página
-./reproduzir.sh --sem-banco  # sem Docker
+./reproduzir.sh --sem-banco  # o mesmo, sem Docker
 ```
 
-Requisitos: Rust 1.85 ou mais novo e Python 3. Docker é opcional, para o PostgreSQL. Node.js 20 ou mais novo é opcional, para a página. O passo a passo está em [`docs/comecar.md`](docs/comecar.md).
+Requisitos: **Rust 1.85+** e **Python 3**. Opcionais: **Docker**, para comparar com o PostgreSQL, e **Node.js 20+**, para a página. O passo a passo está em [`docs/comecar.md`](docs/comecar.md).
 
 ```sh
 motor/target/release/cep buscar dados-opencep/base.cep 01310-100
-motor/target/release/cep servir --arquivo dados-opencep/saida/base.cep && curl localhost:8080/cep/01310100
+motor/target/release/cep servir --arquivo dados-opencep/base.cep && curl localhost:8080/cep/01310100
 npm install && npm run dev   # a página, em http://localhost:5173
 ```
 
-## Dados e direitos
+## 🎬 Apresentação
 
-Os testes usam o [OpenCEP 2.0.1](https://github.com/SeuAliado/OpenCEP). **Os direitos sobre os dados de CEP são dos Correios.** Este repositório **não distribui a base**: o `reproduzir.sh` baixa a base do OpenCEP na sua máquina e confere o SHA-256. A página traz só números agregados e 11 CEPs de exemplo. Mais em [`docs/dados-e-direitos.md`](docs/dados-e-direitos.md).
+| | |
+| :-: | :-: |
+| <img src="docs/imagens/slide-colunar.jpg" alt="Slide: banco por linhas e banco por colunas" width="400"> | <img src="docs/imagens/slide-tamanhos.jpg" alt="Slide: tamanho em disco de cada opção" width="400"> |
+| <img src="docs/imagens/slide-memoria.jpg" alt="Slide: dois jeitos de consultar a mesma base" width="400"> | <img src="docs/imagens/slide-velocidade.jpg" alt="Slide: tempo de uma consulta por CEP" width="400"> |
 
-## Estrutura
+São 21 slides gerados a partir da própria página, com o roteiro de fala nas notas: [PowerPoint](docs/apresentacao/motor-de-cep.pptx) · [roteiro](docs/apresentacao/roteiro.md). Na página, use `?apresentacao=projeto`.
+
+## 📂 Estrutura
 
 ```
 .
-├── reproduzir.sh     um comando: base → arquivo → conferência → medição → dados da página
-├── motor/            motor em Rust (crate cep-motor, binário cep): formato, técnicas, modo em memória, API HTTP
-│   └── scripts/      preparar a base, medir, gerar os dados da página, bench/ (wrk, k6)
-├── index.html, src/  página interativa (Vite + TypeScript, sem framework)
-├── dados/            JSON da página (agregados e os 11 CEPs de exemplo)
-├── tests/, e2e/      Vitest e Playwright
-└── docs/             site: arquitetura, benchmarks, evidências, decisões (ADR), PRD e TDD
+├── reproduzir.sh    um comando: base → arquivo → conferência → medição → dados da página
+├── motor/           motor em Rust (crate cep-motor, binário cep): formato, modo em memória, API HTTP
+│   └── scripts/     preparar a base, medir, gerar os dados da página, bench/
+├── src/, index.html página interativa (Vite + TypeScript, sem framework)
+├── dados/           JSON da página: agregados e 11 CEPs de exemplo
+├── tests/, e2e/     Vitest e Playwright
+├── scripts/         PowerPoint da apresentação
+└── docs/            site do projeto: arquitetura, benchmarks, evidências, decisões, apresentação
 ```
 
-## Desenvolvimento
+## 🛠️ Desenvolvimento
 
 ```sh
 cargo test --release --manifest-path motor/Cargo.toml   # motor
 npm run verify                                           # tipos, Vitest e Playwright
 npm run demo                                             # recompila a página publicada em docs/demo/
+scripts/apresentacao_pptx.sh                             # refaz o PowerPoint
 ```
 
-Histórico em [`CHANGELOG.md`](CHANGELOG.md).
+O histórico está no [CHANGELOG](CHANGELOG.md).
 
-## Licença
+## ⚖️ Dados e direitos
 
-O código está sob a [licença MIT](LICENSE). A licença vale para o código, a página e a documentação deste repositório, e não para os dados de CEP, cujos direitos são dos Correios (veja [Dados e direitos](#dados-e-direitos)).
+Os testes usam o [OpenCEP 2.0.1](https://github.com/SeuAliado/OpenCEP). **Os direitos sobre os dados de CEP são dos Correios.** Este repositório **não distribui a base**: o `reproduzir.sh` baixa a base do OpenCEP na sua máquina e confere o SHA-256. A página traz só números agregados e 11 CEPs de exemplo. Mais em [dados e direitos](docs/dados-e-direitos.md).
+
+## 📜 Licença
+
+O código está sob a [licença MIT](LICENSE). Ela vale para o código, a página e a documentação deste repositório, e **não** para os dados de CEP.
+
+<sub>As ilustrações do topo e das seções foram geradas com o Gemini (Nano Banana). As capturas são da própria página.</sub>

@@ -4,6 +4,8 @@ nav_order: 1
 permalink: /
 ---
 
+![O mapa do Brasil feito de pontos de luz, um por CEP, convergindo para um pequeno arquivo](imagens/banner.jpg)
+
 # 1.209.314 CEPs em 6,7 MB
 {: .fs-9 }
 
@@ -47,6 +49,7 @@ Medidos em 2026-12-12 num Apple M4. Cada número aponta para o arquivo de evidê
 | Consulta lendo o arquivo (mmap) | **875 ns** (mediana) | [motor](evidencias/2026-12-12-medicao-motor.txt) |
 | Consulta em memória | **42 ns** (mediana); 18 ns por CEP em lote | [motor](evidencias/2026-12-12-medicao-motor.txt) |
 | PostgreSQL 17, mesma consulta | 84,7 µs (mediana) | [banco](evidencias/2026-12-12-medicao-banco.json) |
+| Bancos por colunas | DuckDB 22,8 MB (1,12 ms) ou 53,0 MB com chave (223 µs); ClickHouse 20,4 MB (1,18 ms) | [bancos](evidencias/2026-12-13-bancos-colunares.json) |
 | API HTTP, 1 núcleo (Linux, wrk) | **468 mil requisições/s**, 0,51 ms | [API](evidencias/2026-12-12-api-http-linux.json) |
 
 ## Como funciona, em uma linha por técnica

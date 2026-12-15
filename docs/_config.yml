@@ -32,3 +32,10 @@ relative_links:
 # O índice da pasta (README.md) é para quem navega no GitHub; no site, a página inicial é index.md.
 exclude:
   - README.md
+
+# Toda página usa o layout do tema (o GitHub Pages faz isso sozinho; declarado para o build local ser igual).
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
