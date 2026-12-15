@@ -7,6 +7,14 @@ nav_order: 5
 
 Todo número publicado sobre o motor vem de uma medição registrada em [`docs/evidencias/`](../evidencias/README.md), com data e, quando possível, o commit. Este documento diz, para cada medida, o método, a máquina, o comando para reproduzir e o resultado. A regra está no [ADR-0002](../decisoes/ADR-0002-motor-proprio-em-rust.md): nada é estimado.
 
+## Em uma imagem
+
+![Tempo de uma consulta por CEP: motor em memória 42 ns, direto do arquivo 875 ns, PostgreSQL 85 µs, DuckDB 223 µs a 1,12 ms, ClickHouse 1,18 ms, CSV 15 ms](../imagens/infografico-tempo.png)
+
+![Espaço para guardar todos os CEPs: motor 6,7 MB, ClickHouse 20,4 MB, DuckDB 22,8 a 53,0 MB, CSV 77,0 MB, PostgreSQL 136,5 MB](../imagens/infografico-tamanho.png)
+
+Os infográficos saem dos dados medidos (`dados/bancos.json` e `dados/comparacao.json`) por `node scripts/infograficos.mjs`; nenhum número é digitado à mão.
+
 ## Máquinas
 
 | Nome | Descrição |

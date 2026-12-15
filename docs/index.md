@@ -40,6 +40,8 @@ O CSV da mesma base tem 77 MB porque repete "São Paulo", "Centro" e "Rua" milh�
 
 ## Resultados
 
+![Tempo de uma consulta por CEP: o motor contra PostgreSQL, DuckDB, ClickHouse e CSV](imagens/infografico-tempo.png)
+
 Medidos em 2026-12-12 num Apple M4. Cada número aponta para o arquivo de evidência; o método e o comando estão em [benchmarks](benchmarks/README.md).
 
 | O quê | Resultado | Evidência |

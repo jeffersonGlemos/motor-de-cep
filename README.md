@@ -19,16 +19,35 @@
 </p>
 
 <p align="center">
+  <a href="#-benchmark-motor-contra-postgresql-duckdb-e-clickhouse">📊 Benchmark</a> ·
   <a href="docs/comecar.md">🚀 Reproduzir</a> ·
   <a href="docs/arquitetura/index.md">🧩 Arquitetura</a> ·
-  <a href="docs/benchmarks/README.md">📊 Benchmarks</a> ·
   <a href="docs/apresentacao/index.md">🎬 Apresentação</a> ·
   <a href="docs/dados-e-direitos.md">⚖️ Dados e direitos</a>
 </p>
 
 ---
 
-## ✨ Em números
+<p align="center">
+  <img src="docs/imagens/infografico-resumo.png" alt="Em números: 6,7 MB a base inteira, 20 vezes menor que o PostgreSQL; 42 ns por consulta em memória, 2.017 vezes mais rápido; 875 ns direto do arquivo; 0 divergências em 1.209.314 CEPs" width="100%">
+</p>
+
+## 📊 Benchmark: motor contra PostgreSQL, DuckDB e ClickHouse
+
+A mesma base, os mesmos CEPs sorteados e a mesma máquina para todas as opções.
+
+<p align="center">
+  <img src="docs/imagens/infografico-tempo.png" alt="Tempo de uma consulta por CEP: motor em memória 42 ns, motor direto do arquivo 875 ns, PostgreSQL 85 µs, DuckDB com chave 223 µs, DuckDB sem índice 1,12 ms, ClickHouse 1,18 ms, CSV 15 ms" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/imagens/infografico-tamanho.png" alt="Espaço para guardar todos os CEPs: motor 6,7 MB, ClickHouse 20,4 MB, DuckDB 22,8 MB, motor em memória 29,2 MB, DuckDB com chave 53,0 MB, CSV 77,0 MB, PostgreSQL 136,5 MB" width="100%">
+</p>
+
+A API HTTP própria responde **468 mil requisições por segundo** com 1 núcleo (Linux, wrk). Cada um dos 1.209.314 CEPs é lido de volta e comparado com a base original: **0 divergências**.
+
+<details>
+<summary>Os números em tabela</summary>
 
 | | Tamanho | Consulta (mediana) |
 | :-- | --: | --: |
@@ -40,9 +59,10 @@
 | 🏠 ClickHouse (MergeTree) | 20,4 MB | 1,18 ms ¹ |
 | 📄 CSV | 77,0 MB | 15 ms |
 
-**20× menor** que o PostgreSQL e, em memória, **2.017× mais rápido**. A API HTTP própria responde **468 mil requisições por segundo** com 1 núcleo (Linux, wrk). Cada um dos 1.209.314 CEPs é lido de volta e comparado com a base original: **0 divergências**.
+¹ Média do clickhouse-benchmark. Medido num Apple M4. Os infográficos são gerados a partir dos dados medidos por `scripts/infograficos.mjs`.
+</details>
 
-<sub>¹ Média do clickhouse-benchmark. Medido num Apple M4; método, comandos e arquivos de evidência em <a href="docs/benchmarks/README.md">benchmarks</a>.</sub>
+Método, comandos e arquivos de evidência estão em [benchmarks](docs/benchmarks/README.md).
 
 ## 🔎 Como uma busca acontece
 
@@ -135,6 +155,7 @@ cargo test --release --manifest-path motor/Cargo.toml   # motor
 npm run verify                                           # tipos, Vitest e Playwright
 npm run demo                                             # recompila a página publicada em docs/demo/
 scripts/apresentacao_pptx.sh                             # refaz o PowerPoint
+node scripts/infograficos.mjs                            # refaz os infográficos do benchmark
 ```
 
 O histórico está no [CHANGELOG](CHANGELOG.md).

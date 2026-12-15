@@ -6,6 +6,7 @@ Mudanças do projeto por data, a partir do histórico do git. Os números são o
 
 - Licença MIT (`LICENSE`); o README e o rodapé do site deixam claro que ela vale para o código, e não para os dados dos Correios.
 - Apresentação: o slide da memória mostra os dois jeitos de consultar lado a lado (6,7 MB no arquivo, 875 ns; 29,2 MB em memória, 42 ns), e o fechamento separa o "20× menor" do arquivo do "2.017× mais rápido" em memória. PowerPoint e roteiro refeitos.
+- Infográficos do benchmark (tempo, tamanho e resumo) contra PostgreSQL, DuckDB, ClickHouse e CSV, gerados dos dados medidos por `scripts/infograficos.mjs`; abrem o README, o site e a página de benchmarks.
 - README com banner, ícones, tabelas e capturas; ilustrações geradas com o Gemini (Nano Banana) em `docs/imagens/`. Docs reorganizadas: seção Apresentação no site (slides, PowerPoint e roteiro), índice `docs/README.md` completo e layout do tema declarado no `_config.yml`.
 - Repositório pronto para publicar: scripts e documentação usam `./dados-opencep` em vez de caminhos desta máquina.
 
