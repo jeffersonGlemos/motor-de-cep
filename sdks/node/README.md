@@ -1,5 +1,8 @@
 # @motor-de-cep/node
 
+> [!WARNING]
+> **Versão alfa, em testes.** Ainda não é indicado para uso em produção: a API pode mudar entre versões. Os pacotes serão publicados no npm, o repositório padrão da linguagem, numa próxima etapa; por enquanto, compile a partir deste repositório.
+
 SDK de Node.js do motor de CEP, sobre a ABI em C do [`cep-ffi`](../../cep-ffi/README.md). Consulta síncrona, sem rede e sem banco: o arquivo `.cep` é aberto uma vez e cada busca custa algumas centenas de nanossegundos.
 
 > Ainda não publicado no npm (`"private": true`). O arquivo `.cep` não vem no pacote (direitos sobre os dados): gere a base com `./reproduzir.sh` na raiz do repositório.

@@ -1,5 +1,8 @@
 # MotorDeCep: SDK de C#/.NET
 
+> [!WARNING]
+> **Versão alfa, em testes.** Ainda não é indicado para uso em produção: a API pode mudar entre versões. Os pacotes serão publicados no NuGet, o repositório padrão da linguagem, numa próxima etapa; por enquanto, compile a partir deste repositório.
+
 SDK fino sobre a ABI em C do motor de CEP ([`cep-ffi`](../../cep-ffi/README.md)). A biblioteca mira `net8.0` (e também `net9.0` quando o SDK instalado for 9+); testes, exemplo e bench rodam em `net11.0`. P/Invoke com `[LibraryImport]` (gerado na compilação), structs blittable e buffer na pilha: a consulta não aloca nada além das strings do resultado.
 
 > **Estado:** compila e passa nos 33 testes (xUnit) com o .NET SDK 11.0.101 em macOS arm64, contra a `libcep.dylib` do build local. Benchmark pronto (veja [Benchmark](#benchmark)); outras plataformas e o `.nupkg` ainda não foram conferidos ([O que falta](#o-que-falta)).

@@ -1,5 +1,8 @@
 # Motor de CEP para Java
 
+> [!WARNING]
+> **Versão alfa, em testes.** Ainda não é indicado para uso em produção: a API pode mudar entre versões. Os pacotes serão publicados no Maven Central, o repositório padrão da linguagem, numa próxima etapa; por enquanto, compile a partir deste repositório.
+
 SDK fino sobre a ABI em C do motor ([`cep-ffi/include/cep.h`](../../cep-ffi/include/cep.h)), chamado pela API FFM (`java.lang.foreign`). Sem JNI, sem dependências em tempo de execução.
 
 **Versão mínima: Java 22** (a FFM é estável a partir dele; o `pom.xml` compila com `release 22`).

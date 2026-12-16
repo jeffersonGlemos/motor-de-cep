@@ -1,5 +1,8 @@
 # SDKs do motor de CEP
 
+> [!WARNING]
+> **Versão alfa, em testes.** Ainda não é indicado para uso em produção: a API pode mudar entre versões. Os pacotes serão publicados no repositório padrão de cada linguagem (NuGet, Maven Central, npm e Packagist) numa próxima etapa; por enquanto, compile a partir deste repositório.
+
 Bibliotecas finas sobre a ABI em C do motor ([`cep-ffi`](../cep-ffi/)). Todas têm a mesma superfície: `abrir(caminho, modo)` (uma instância por processo), `buscar(cep)` com 3 resultados (endereço, faixa de município ou inexistente), `recarregar()` e `fechar()`. Nenhuma distribui a base `.cep` (direitos dos Correios): cada aplicação gera a sua com o `reproduzir.sh`.
 
 > **Aviso:** todos os benchmarks foram medidos num **Mac mini M4** (Apple Silicon, arm64, 16 GB, macOS 27.2.1). As medições em **x86-64** (x64/amd64, servidores Intel e AMD) ainda estão por vir. Também ainda não há testes em Linux nem em Windows.

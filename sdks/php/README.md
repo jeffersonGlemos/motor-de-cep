@@ -1,5 +1,8 @@
 # SDK PHP do motor de CEP
 
+> [!WARNING]
+> **Versão alfa, em testes.** Ainda não é indicado para uso em produção: a API pode mudar entre versões. Os pacotes serão publicados no Packagist, o repositório padrão da linguagem, numa próxima etapa; por enquanto, compile a partir deste repositório.
+
 Consulta de CEP local, sem banco de dados: o SDK chama a biblioteca nativa do motor (`libcep`, crate [`cep-ffi`](../../cep-ffi/README.md)) pela extensão **FFI** do PHP e lê uma base `.cep` (6,7 MB para o Brasil inteiro). Usa o modo arquivo (mmap) por padrão, uma instância por base e modo no processo.
 
 ```php

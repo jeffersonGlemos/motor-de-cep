@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <img alt="Versão alfa" src="https://img.shields.io/badge/versão-alfa-c0392b?labelColor=1b1f27">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-motor%20e%20API-f2b134?logo=rust&logoColor=white&labelColor=1b1f27">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-página-f2b134?logo=typescript&logoColor=white&labelColor=1b1f27">
   <img alt="Licença MIT" src="https://img.shields.io/badge/licença-MIT-f2b134?labelColor=1b1f27">
@@ -28,6 +29,11 @@
 </p>
 
 ---
+
+> [!WARNING]
+> **Versão alfa.** O projeto está em fase de testes e ainda não é indicado para uso em produção: o formato do arquivo, a ABI em C e as APIs dos SDKs ainda podem mudar sem aviso. Os números publicados valem para a máquina em que foram medidos (Mac mini M4, arm64); as medições em x86-64 vêm depois.
+>
+> **Pacotes por linguagem.** Os SDKs ainda não estão nos repositórios oficiais. A publicação de cada um, no padrão da sua linguagem (NuGet para C#, Maven Central para Java, npm para Node.js e Packagist para PHP), virá numa próxima etapa. Até lá, compile a partir deste repositório.
 
 <p align="center">
   <img src="docs/imagens/infografico-resumo.png" alt="Em números: 6,7 MB a base inteira, 20 vezes menor que o PostgreSQL; 42 ns por consulta em memória, 2.017 vezes mais rápido; 875 ns direto do arquivo; 0 divergências em 1.209.314 CEPs" width="100%">
@@ -138,7 +144,7 @@ npm install && npm run dev   # a página, em http://localhost:5173
   <img src="sdks/imagens/infografico-sdks.png" alt="Uma consulta em memória por linguagem: Rust direto 70 ns, C pela ABI 188 ns, Java 529 ns, C# 549 ns, Node.js 857 ns, PHP 1,29 µs e PostgreSQL 85 µs" width="100%">
 </p>
 
-O motor também é uma biblioteca em C ([`cep-ffi`](cep-ffi/README.md)), com SDKs finos para **C#**, **Java**, **Node.js** e **PHP** em [`sdks/`](sdks/README.md). Todos abrem a mesma base, guardam uma cópia só por processo e trocam a base sem derrubar consultas em andamento. Os pacotes ainda não foram publicados nos repositórios de cada linguagem; por enquanto, compile a partir deste repositório.
+O motor também é uma biblioteca em C ([`cep-ffi`](cep-ffi/README.md)), com SDKs finos para **C#**, **Java**, **Node.js** e **PHP** em [`sdks/`](sdks/README.md). Todos abrem a mesma base, guardam uma cópia só por processo e trocam a base sem derrubar consultas em andamento. Os pacotes ainda não foram publicados: a publicação no NuGet, no Maven Central, no npm e no Packagist vem numa próxima etapa. Por enquanto, compile a partir deste repositório.
 
 ## 🎬 Apresentação
 

@@ -1,5 +1,8 @@
 # cep-ffi
 
+> [!WARNING]
+> **Versão alfa, em testes.** Ainda não é indicado para uso em produção. A ABI segue a versão `CEP_ABI_MAJOR/MINOR`, mas pode mudar enquanto o projeto estiver em alfa.
+
 ABI em C do motor de CEP. É o núcleo que todos os SDKs em [`sdks/`](../sdks/README.md) chamam: uma biblioteca nativa (`libcep.dylib`, `libcep.so`, `cep.dll`) e um cabeçalho, [`include/cep.h`](include/cep.h).
 
 <img src="imagens/infografico-abi.png" alt="Uma biblioteca em C, quatro linguagens por cima: os SDKs de C#, Java, Node.js e PHP chamam a libcep, que guarda uma cópia da base por processo e consulta no modo arquivo (1,31 µs) ou em memória (188 ns)" width="100%">
