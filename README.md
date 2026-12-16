@@ -101,6 +101,10 @@ Um banco de dados por linhas guarda cada CEP como uma linha completa: "SP" apare
 | 🗺️ **Faixas de município** | A cidade sai da faixa de CEPs, sem precisar de coluna própria. |
 | 🗂️ **mmap** | O arquivo é lido no lugar, sem copiar e sem carregar a base inteira. |
 
+<p align="center">
+  <img src="docs/imagens/infografico-mecanismos.png" alt="Nove peças, um arquivo de 6,7 MB: dicionário −33,1 MB, front-coding −11,3 MB, Huffman −4,4 MB, corridas e bitpack −16,9 MB, lacunas −3,6 MB, previsão −865 KB, faixas −23 KB; o mmap lê 666 bytes por consulta e o modo em memória responde em 42 ns" width="100%">
+</p>
+
 Nada é resumido: rua, complemento, bairro, cidade e UF de todos os CEPs estão no arquivo. Os detalhes estão em [formato do arquivo](docs/arquitetura/formato-do-arquivo.md).
 
 ## ⚡ Por que é tão rápido
@@ -172,6 +176,7 @@ cargo test --release --manifest-path motor/Cargo.toml   # motor
 npm run verify                                           # tipos, Vitest e Playwright
 npm run demo                                             # recompila a página publicada em docs/demo/
 node scripts/infograficos.mjs                            # refaz os infográficos do benchmark
+node scripts/infograficos-mecanismos.mjs                 # refaz o infográfico das peças
 ```
 
 O histórico está no [CHANGELOG](CHANGELOG.md).

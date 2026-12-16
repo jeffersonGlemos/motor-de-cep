@@ -16,6 +16,12 @@ A base é construída uma vez (`cep construir`) e não muda depois. Toda forma d
 - **Modo arquivo:** consulta direto dos bytes do `.cep`, mapeado na memória (mmap), sem carregar nada antes. Bom para processos curtos e para muitos processos dividindo as mesmas páginas.
 - **Modo em memória:** decodifica o arquivo uma vez (29 MB) e responde com poucas leituras de memória. Bom para servidores de longa duração.
 
+## Peça por peça
+
+![Nove peças, um arquivo de 6,7 MB: cada mecanismo com a ilustração e o ganho medido; as peças encaixadas levam o CSV de 77,0 MB a 6,7 MB, 11,4 vezes menor](../imagens/infografico-mecanismos.png)
+
+Sete peças encolhem o arquivo e duas fazem a consulta ser rápida. Os detalhes de cada uma estão em [as técnicas](formato-do-arquivo.md).
+
 ## Leia nesta ordem
 
 | | Documento | O que explica |

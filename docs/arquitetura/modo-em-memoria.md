@@ -32,6 +32,8 @@ drop(mmap);                                     // o modo em memória tem cópia
 
 ## O arranjo
 
+![Modo em memória: linhas compactas de seis células entram em sequência no cache do processador, com setas de prefetch buscando as próximas antes da hora](../imagens/mecanismos/memoria.jpg)
+
 ![Uma consulta no modo em memória: índice, bloco do balde com popcount, linha de 6 bytes e textos; 42 ns por consulta e 18 ns por CEP em esteira](imagens/infografico-memoria.png)
 
 A consulta é uma cadeia de leituras dependentes: cada uma precisa do resultado da anterior. O arranjo foi medido contra a hierarquia de memória do Apple M4 (linha de cache de 128 B, L2 de 16 MB por grupo de núcleos, páginas de 16 KB) para que cada degrau seja pequeno, caiba no L2 e não tenha desvio que dependa do dado lido. Um desvio previsto errado joga fora o trabalho que o processador vinha adiantando.

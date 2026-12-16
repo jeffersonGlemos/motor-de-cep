@@ -14,6 +14,7 @@ Ilustrações, infográficos e capturas usados no README e no site. Os infográf
 | :-- | :-- | :-- |
 | [`infografico-resumo.png`](infografico-resumo.png), [`infografico-tempo.png`](infografico-tempo.png), [`infografico-tamanho.png`](infografico-tamanho.png) | `node scripts/infograficos.mjs` | README, site e [benchmarks](../benchmarks/README.md) |
 | [`infografico-arquitetura.png`](infografico-arquitetura.png) | `node scripts/infograficos-docs.mjs` | README, [docs](../README.md) e [arquitetura](../arquitetura/README.md) |
+| [`infografico-mecanismos.png`](infografico-mecanismos.png) | `node scripts/infograficos-mecanismos.mjs` | README, [arquitetura](../arquitetura/README.md) e [formato do arquivo](../arquitetura/formato-do-arquivo.md) |
 | [`infografico-repositorio.png`](infografico-repositorio.png) | `node scripts/infograficos-docs.mjs` | README (Estrutura) |
 | [`infografico-metodo.png`](infografico-metodo.png) | `node scripts/infograficos-docs.mjs` | [benchmarks](../benchmarks/README.md) |
 
@@ -28,7 +29,7 @@ Geradas com o Gemini (Nano Banana) pelo Antigravity CLI, em 16:9, no mesmo estil
 | [`banner.jpg`](banner.jpg) | O mapa do Brasil em pontos de luz convergindo para um arquivo | README, site |
 | [`linhas-colunas.jpg`](linhas-colunas.jpg) | Linhas repetidas de tabela contra colunas com dicionário | README |
 | [`cache.jpg`](cache.jpg) | Dados entrando direto no cache do processador | README |
-| [`mecanismos/`](mecanismos/) | Uma ilustração por técnica: dicionário, front-coding, Huffman, corridas (RLE e bitpack), lacunas e mmap | [formato do arquivo](../arquitetura/formato-do-arquivo.md) |
+| [`mecanismos/`](mecanismos/) | Uma ilustração por técnica, cada uma numa peça de quebra-cabeça: dicionário, front-coding, Huffman, corridas (RLE e bitpack), lacunas, faixas, previsão, mmap, memória e o encaixe de todas | [formato do arquivo](../arquitetura/formato-do-arquivo.md), [modo em memória](../arquitetura/modo-em-memoria.md) e o infográfico das peças |
 
 ## Capturas
 

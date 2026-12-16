@@ -89,6 +89,8 @@ Do CSV ao arquivo final, o tamanho cai 11,4 vezes. As seções de cada etapa est
 
 ## As técnicas
 
+![Nove peças, um arquivo: cada mecanismo com a ilustração e o ganho medido na cascata; dicionário −33,1 MB, front-coding −11,3 MB, Huffman −4,4 MB, corridas e bitpack −16,9 MB, lacunas −3,6 MB, previsão −865 KB, faixas −23 KB; o mmap lê 666 bytes por consulta e o modo em memória responde em 42 ns](../imagens/infografico-mecanismos.png)
+
 ![Dicionário: muitas etiquetas repetidas à esquerda, poucos potes únicos à direita, cada linha ligada ao seu pote por um número](../imagens/mecanismos/dicionario.jpg)
 
 **Dicionário.** Cada texto distinto (nome de rua, bairro, complemento, município) é guardado uma vez, e a linha guarda só o número dele. O Brasil tem 1,2 milhão de CEPs, mas muito menos nomes de rua distintos: "Rua São José" aparece em centenas de cidades.
@@ -125,7 +127,11 @@ O peso de tempo na escolha é 0 no arquivo final: fica sempre o menor, porque os
 
 **Lacunas com contexto.** A tabela de Huffman de cada diferença é escolhida pela diferença anterior: depois de um passo de 10 vem quase sempre outro de 10. São 8 tabelas (`CONTEXTOS = 8` em `lacunas.rs`), e as cabeças dos blocos viram um Elias-Fano (achar o bloco é achar o predecessor do CEP). Custa cerca de 20 ns a mais na busca da linha e economiza 224 KB.
 
+![Faixas: uma régua dividida em faixas contíguas, uma por cidade, e uma lupa mostrando um CEP caindo dentro de uma delas](../imagens/mecanismos/faixas.jpg)
+
 **Faixas de município.** Corridas máximas de CEPs consecutivos do mesmo município viram uma faixa (1º CEP, último CEP, município). Substituem a coluna de município das linhas e respondem também os CEPs gerais e os que caem numa faixa sem estar na base.
+
+![Previsão: uma fila de peças em que a maioria é só um contorno previsto pela anterior; só as poucas surpresas são guardadas de fato](../imagens/mecanismos/previsao.jpg)
 
 **Previsão pelo contexto (complemento).** Em complementos como "de 691/692 a 1398/1399", o número depois da barra é quase sempre o anterior + 1 (os dois lados da rua). Esse "/B" previsível vira um byte de controle antes de ir para o dicionário, e a leitura o reconstrói. Só vira marcador o B sem zeros à esquerda e igual a A + 1, então a volta é exata (`complemento.rs`).
 
