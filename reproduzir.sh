@@ -44,6 +44,6 @@ mkdir -p "$DADOS/evidencias"
 EVID="$DADOS/evidencias" "$RAIZ/motor/scripts/medir.sh"
 
 echo "== 4/4 pronto"
-echo "  arquivo:  $DADOS/saida/base.cep"
-echo "  API:      $CEP servir --arquivo $DADOS/saida/base.cep   e   curl localhost:8080/cep/01310100"
+echo "  arquivo:  $DADOS/base.cep"
+echo "  API:      $CEP servir --arquivo $DADOS/base.cep   e   curl localhost:8080/cep/01310100"
 echo "  página:   npm install && npm run dev"

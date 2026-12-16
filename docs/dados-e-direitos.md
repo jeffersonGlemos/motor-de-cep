@@ -21,4 +21,12 @@ Os testes e as medições usam o **OpenCEP 2.0.1** ([github.com/SeuAliado/OpenCE
 
 Quem quiser reproduzir baixa a base direto do OpenCEP com o [`reproduzir.sh`](comecar.md), na própria máquina, e deve usá-la conforme as regras dos Correios.
 
-Decisão registrada no [ADR-0001](decisoes/ADR-0001-fonte-e-licenca-da-base.md).
+Em resumo: o código é aberto (MIT); a base não é distribuída, e cada pessoa a baixa do OpenCEP ao reproduzir.
+
+## Bases de teste
+
+As bases pequenas em `cep-ffi/testes/` (`amostra.cep` e `amostra-v2.cep`) têm só 7 CEPs, montados à mão para os testes da ABI e dos SDKs. Elas podem ser usadas e copiadas livremente.
+
+## Base alternativa: CNEFE
+
+A primeira medição do projeto usou os endereços do **CNEFE 2022** (Cadastro Nacional de Endereços para Fins Estatísticos, do IBGE), que é público. O roteiro `motor/scripts/preparar.sh` e a opção `BASE=cnefe` do `medir.sh` ainda aceitam essa base, mas todos os números publicados hoje são do OpenCEP.

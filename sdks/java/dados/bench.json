@@ -1,0 +1,60 @@
+{
+  "sdk": "java",
+  "linguagem": "Java 27.0.1.1 (OpenJDK 64-Bit Server VM)",
+  "ponte": "FFM (java.lang.foreign)",
+  "maquina": "Apple M4 (Mac16,10), 16 GB, macOS 27.2.1",
+  "base": { "ceps": 1209314, "bytes": 6740232 },
+  "metodo": "200 mil CEPs sorteados (cep-ffi/examples/consultas.rs), 15 rodadas, mediana; ver sdks/BENCH.md",
+  "rodadas": 15,
+  "consultas": 200000,
+  "medidas": {
+    "vazia": {
+      "valor": 2.3,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": { "commit": "87d58a2", "comando": "sdks/java: mvn -q -Pbench test-compile exec:exec", "data": "2026-12-15", "fonte": "medicao" }
+    },
+    "numero_memoria": {
+      "valor": 528.9,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": { "commit": "87d58a2", "comando": "sdks/java: mvn -q -Pbench test-compile exec:exec", "data": "2026-12-15", "fonte": "medicao" }
+    },
+    "numero_arquivo": {
+      "valor": 1690.2,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": { "commit": "87d58a2", "comando": "sdks/java: mvn -q -Pbench test-compile exec:exec", "data": "2026-12-15", "fonte": "medicao" }
+    },
+    "texto_memoria": {
+      "valor": 539.9,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": { "commit": "87d58a2", "comando": "sdks/java: mvn -q -Pbench test-compile exec:exec", "data": "2026-12-15", "fonte": "medicao" }
+    },
+    "texto_arquivo": {
+      "valor": 1817.2,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": { "commit": "87d58a2", "comando": "sdks/java: mvn -q -Pbench test-compile exec:exec", "data": "2026-12-15", "fonte": "medicao" }
+    },
+    "carga_memoria": {
+      "valor": 479.0,
+      "unidade": "ms",
+      "conferido": true,
+      "origem": { "commit": "87d58a2", "comando": "sdks/java: mvn -q -Pbench test-compile exec:exec", "data": "2026-12-15", "fonte": "medicao" }
+    },
+    "reabrir": {
+      "valor": 13.6,
+      "unidade": "µs",
+      "conferido": true,
+      "origem": { "commit": "87d58a2", "comando": "sdks/java: mvn -q -Pbench test-compile exec:exec", "data": "2026-12-15", "fonte": "medicao" }
+    },
+    "abrir_fechar_arquivo": {
+      "valor": 591.8,
+      "unidade": "µs",
+      "conferido": true,
+      "origem": { "commit": "87d58a2", "comando": "sdks/java: mvn -q -Pbench test-compile exec:exec", "data": "2026-12-15", "fonte": "medicao" }
+    }
+  }
+}

@@ -470,38 +470,43 @@ impl<'a> Motor<'a> {
     }
 
     /// Tudo decodificado, para o modo em memória (`quente`): CEP, ids e município de cada linha,
-    /// os textos de cada dicionário e as faixas. Exige dicionário e faixas.
-    pub fn exportar(&self) -> Exportado {
+    /// os textos de cada dicionário e as faixas. Exige dicionário e faixas: um arquivo sem eles
+    /// (ou com uma linha fora de toda faixa) devolve erro em vez de entrar em pânico, porque esta
+    /// função roda dentro de outros processos pela FFI (ADR-0005).
+    pub fn exportar(&self) -> Result<Exportado, String> {
         let r = &mut Rastro::desligado();
         let ceps: Vec<u64> = match &self.chaves {
             Chaves::Lacunas(lc) => lc.valores(),
             Chaves::Ef(ef) => ef.valores(),
             Chaves::Lista(a) => (0..a.n).map(|i| a.get(i, r)).collect(),
         };
-        let campo = |t: &Textos| -> (Vec<u32>, Vec<String>) {
-            let Textos::Dic { col, dic } = t else { panic!("modo em memória exige dicionário") };
+        let campo = |t: &Textos| -> Result<(Vec<u32>, Vec<String>), String> {
+            let Textos::Dic { col, dic } = t else { return Err("o modo em memória exige um arquivo com dicionário".to_string()) };
             let ids = (0..self.linhas).map(|i| col.get(i, &mut Rastro::desligado()) as u32).collect();
             let textos = (0..dic.len()).map(|i| dic.texto(i, &mut Rastro::desligado())).collect();
-            (ids, textos)
+            Ok((ids, textos))
         };
-        let mut complemento = campo(&self.complemento);
+        let mut complemento = campo(&self.complemento)?;
         if self.tecnicas.contexto {
             complemento.1.iter_mut().for_each(complemento::expandir);
         }
-        let f = self.faixas.as_ref().expect("modo em memória exige faixas");
+        let f = self.faixas.as_ref().ok_or("o modo em memória exige um arquivo com faixas")?;
         let faixas: Vec<(u32, u32, u32)> =
             (0..f.inicios.n).map(|i| (f.inicios.get(i, r) as u32, f.fins.get(i, r) as u32, f.mun.get(i, r) as u32)).collect();
-        let municipio = ceps.iter().map(|&c| self.faixa(c, r).expect("toda linha está numa faixa") as u32).collect();
+        let municipio = ceps
+            .iter()
+            .map(|&c| self.faixa(c, r).map(|m| m as u32).ok_or_else(|| format!("CEP {c:08} fora de toda faixa")))
+            .collect::<Result<_, _>>()?;
         let municipios = (0..self.nomes_mun.len()).map(|i| self.nomes_mun.texto(i, r)).collect();
-        Exportado {
+        Ok(Exportado {
             ceps: ceps.into_iter().map(|c| c as u32).collect(),
-            logradouro: campo(&self.logradouro),
+            logradouro: campo(&self.logradouro)?,
             complemento,
-            bairro: campo(&self.bairro),
+            bairro: campo(&self.bairro)?,
             municipio,
             municipios,
             faixas,
-        }
+        })
     }
 
     /// Investigação de desempenho: o id da coluna `campo` (0 logradouro, 1 complemento, 2 bairro)

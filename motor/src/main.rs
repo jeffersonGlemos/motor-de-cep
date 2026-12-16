@@ -53,7 +53,7 @@ fn cmd_servir(args: &[String]) -> R<()> {
     let mm = unsafe { memmap2::Mmap::map(&f) }.map_err(|e| format!("{caminho}: {e}"))?;
     let quente = {
         let m = cep_motor::Motor::abrir(&mm).map_err(|e| format!("{caminho}: {e}"))?;
-        cep_motor::Quente::novo(m.exportar())
+        cep_motor::Quente::novo(m.exportar().map_err(|e| format!("{caminho}: {e}"))?)
     };
     // O modo em memória tem cópia própria de tudo: o arquivo não precisa ficar mapeado.
     drop(mm);
@@ -189,7 +189,7 @@ fn cmd_construir(args: &[String]) -> R<()> {
 fn cmd_tempo(args: &[String]) -> R<()> {
     let mmaps: Vec<memmap2::Mmap> = args.iter().map(|a| abrir_mmap(a)).collect::<R<_>>()?;
     let motores: Vec<Motor> = mmaps.iter().map(|m| Motor::abrir(m)).collect::<R<_>>()?;
-    let ceps = motores[0].exportar().ceps;
+    let ceps = motores[0].exportar()?.ceps;
     let mut s = Sorteio(0x2545F4914F6CDD1D);
     let consultas: Vec<u32> = (0..200_000).map(|_| ceps[(s.prox() % ceps.len() as u64) as usize]).collect();
     let mut saida = cep_motor::Saida::default();
@@ -397,7 +397,7 @@ fn cmd_medir(args: &[String]) -> R<()> {
 
     // Modo em memória: o mesmo arquivo decodificado uma vez; as mesmas consultas.
     let t0 = Instant::now();
-    let quente = cep_motor::Quente::novo(m.exportar());
+    let quente = cep_motor::Quente::novo(m.exportar()?);
     let carga_ms = t0.elapsed().as_millis() as u64;
     for &cep in &consultas {
         std::hint::black_box(quente.buscar_em(cep, &mut saida));

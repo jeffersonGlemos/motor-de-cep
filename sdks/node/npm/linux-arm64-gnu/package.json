@@ -1,0 +1,11 @@
+{
+  "name": "@motor-de-cep/node-linux-arm64-gnu",
+  "version": "0.1.0",
+  "description": "Biblioteca nativa do motor de CEP (libcep.so) para linux arm64. Instalada pelo @motor-de-cep/node.",
+  "license": "MIT",
+  "os": ["linux"],
+  "cpu": ["arm64"],
+  "libc": ["glibc"],
+  "files": ["libcep.so"],
+  "main": "libcep.so"
+}

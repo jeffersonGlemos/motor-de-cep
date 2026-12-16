@@ -1,0 +1,103 @@
+{
+  "sdk": "csharp",
+  "linguagem": ".NET 11.0.1",
+  "ponte": "LibraryImport (P/Invoke gerado em compilação)",
+  "maquina": "Apple M4 (Mac16,10), 16 GB, macOS 27.2.1",
+  "base": {
+    "ceps": 1209314,
+    "bytes": 6740232
+  },
+  "metodo": "200 mil CEPs sorteados (cep-ffi/examples/consultas.rs), 15 rodadas, mediana; ver sdks/BENCH.md",
+  "rodadas": 15,
+  "consultas": 200000,
+  "medidas": {
+    "vazia": {
+      "valor": 0.9,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/csharp: CEP_BASE=<base.cep> dotnet run -c Release --project bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "numero_memoria": {
+      "valor": 549.3,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/csharp: CEP_BASE=<base.cep> dotnet run -c Release --project bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "numero_arquivo": {
+      "valor": 1784.4,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/csharp: CEP_BASE=<base.cep> dotnet run -c Release --project bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "texto_memoria": {
+      "valor": 705.8,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/csharp: CEP_BASE=<base.cep> dotnet run -c Release --project bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "texto_arquivo": {
+      "valor": 1980.8,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/csharp: CEP_BASE=<base.cep> dotnet run -c Release --project bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "carga_memoria": {
+      "valor": 476.3,
+      "unidade": "ms",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/csharp: CEP_BASE=<base.cep> dotnet run -c Release --project bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "reabrir": {
+      "valor": 8,
+      "unidade": "µs",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/csharp: CEP_BASE=<base.cep> dotnet run -c Release --project bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "abrir_fechar_arquivo": {
+      "valor": 583.7,
+      "unidade": "µs",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/csharp: CEP_BASE=<base.cep> dotnet run -c Release --project bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    }
+  }
+}

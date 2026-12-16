@@ -5,7 +5,7 @@ nav_order: 5
 
 # Benchmarks
 
-Todo número publicado sobre o motor vem de uma medição registrada em [`docs/evidencias/`](../evidencias/README.md), com data e, quando possível, o commit. Este documento diz, para cada medida, o método, a máquina, o comando para reproduzir e o resultado. A regra está no [ADR-0002](../decisoes/ADR-0002-motor-proprio-em-rust.md): nada é estimado.
+Todo número publicado sobre o motor vem de uma medição registrada em [`docs/evidencias/`](../evidencias/README.md), com data e, quando possível, o commit. Este documento diz, para cada medida, o método, a máquina, o comando para reproduzir e o resultado. A regra é uma só: nada é estimado.
 
 ## Em uma imagem
 
@@ -59,7 +59,7 @@ Requisitos: cargo, Docker e Python 3. Com `BASE=cnefe`, mede sobre o CNEFE 2022 
 
 ### Tamanho
 
-- **Método:** `cep medir` constrói o arquivo 11 vezes, ligando uma técnica por vez, e anota os bytes de cada seção. O CSV de partida (`cep;logradouro;complemento;bairro;cidade;uf`) é escrito pelo próprio motor a partir da mesma base. A página exige que a última etapa seja igual ao tamanho do arquivo, com 0 byte de diferença (PRD-001, A3).
+- **Método:** `cep medir` constrói o arquivo 11 vezes, ligando uma técnica por vez, e anota os bytes de cada seção. O CSV de partida (`cep;logradouro;complemento;bairro;cidade;uf`) é escrito pelo próprio motor a partir da mesma base. A página exige que a última etapa seja igual ao tamanho do arquivo, com 0 byte de diferença.
 - **Resultado:** 77.038.769 B (CSV) → 6.740.232 B. Cascata completa em [formato-do-arquivo.md](../arquitetura/formato-do-arquivo.md#a-cascata-de-onde-vem-cada-byte).
 - **Conferência:** todos os 1.209.314 CEPs são consultados e comparados com o que entrou: 0 divergências.
 
@@ -96,6 +96,8 @@ Requisitos: cargo, Docker e Python 3. Com `BASE=cnefe`, mede sobre o CNEFE 2022 
 
 ## API HTTP
 
+![Uma thread por núcleo, cada uma com seu socket na mesma porta; 468 mil requisições por segundo num núcleo, 679 mil em dois e 2,28 milhões com pipeline](../arquitetura/imagens/infografico-api.png)
+
 O servidor (`cep servir`) responde do modo em memória. Em todos os testes, os CEPs são sorteados entre os existentes e as respostas são conferidas (status 200; no k6, também a presença de `"cidade"` no corpo).
 
 ### wrk no Linux
@@ -117,7 +119,7 @@ O servidor (`cep servir`) responde do modo em memória. Em todos os testes, os C
 
   A 1ª rodada de 1 núcleo é o aquecimento; a variação nas de 4 núcleos vem do gerador, que fica com menos núcleos e divide a máquina com outros programas. O número de 4 núcleos é um piso, não o teto do servidor.
 
-- **Primeira rodada** (uma repetição, núcleos 1, 2, 4 e 5, [`2026-12-12-servidor-http-linux.txt`](../evidencias/2026-12-12-servidor-http-linux.txt)): 462.825, 784.922, 908.759 e 776.153 req/s; pipeline 16 em 1.638.073 e 2.833.970 req/s com 1 e 2 núcleos. Mostra a mesma forma, com a variação esperada entre rodadas.
+- **Primeira rodada** (uma repetição, núcleos 1, 2, 4 e 5, [`2026-12-12-servidor-http-linux.txt`](../evidencias/2026-12-12-servidor-http-linux.txt)): 462.825, 784.922, 908.759 e 776.154 req/s; pipeline 16 em 1.638.073 e 2.833.970 req/s com 1 e 2 núcleos. Mostra a mesma forma, com a variação esperada entre rodadas.
 
 ### Gerador leve e oha no Mac
 
@@ -173,8 +175,18 @@ Para a apresentação: a mesma base em PostgreSQL (por linhas) e em DuckDB e Cli
 
   No CSV, os campos de texto somam 60,1 MB, e os textos distintos só 16,8 MB: 72,1% é repetição. Alguns exemplos: "SP" aparece 331.743 vezes, "São Paulo" 57.719, "Centro" 51.613 e "MT" 23.401. No PostgreSQL, a linha média tem 82 bytes, dos quais 58 são dados: o resto é cabeçalho.
 
+![Como cada um foi medido: o motor no próprio processo, o CSV em memória, o PostgreSQL em contêiner pelo socket, o DuckDB pelo Python e o ClickHouse pelo clickhouse-benchmark](../imagens/infografico-metodo.png)
+
 - **Cuidado ao comparar:** cada banco foi medido pelo seu cliente natural, então o tempo inclui caminhos diferentes (rede local do contêiner, chamada do Python, protocolo nativo). Os bancos colunares são feitos para análise de muitas linhas, não para buscar uma. A comparação mostra a ordem de grandeza, não um empate técnico.
 - **Memória do servidor:** com `cep servir`, as estruturas vivas somam 29,4 MB, contadas pelo `heap` do macOS. O processo inteiro aparece com 69 MB no `footprint`, porque o alocador guarda as páginas liberadas durante a construção. Duas tentativas de devolvê-las (`shrink_to_fit` e `malloc_zone_pressure_relief`) não mudaram o número e foram desfeitas.
+
+## SDKs e ABI em C
+
+A mesma consulta chamada de C#, Java, Node.js e PHP pela ABI em C (`cep-ffi`), com um roteiro comum: 200 mil CEPs sorteados, média por consulta, mediana de 15 rodadas. Roteiro em [`sdks/BENCH.md`](../../sdks/BENCH.md), resultados e infográficos em [`sdks/`](../../sdks/README.md).
+
+![Uma consulta em memória por linguagem: Rust direto 70 ns, C pela ABI 188 ns, Java 529 ns, C# 549 ns, Node.js 857 ns, PHP 1,29 µs e PostgreSQL 85 µs](../../sdks/imagens/infografico-sdks.png)
+
+Esses números são médias de 200 mil consultas sorteadas, e não a mediana de cada consulta isolada usada acima (42 ns e 875 ns). Por isso até o Rust direto, medido assim (70 ns), fica acima dos 42 ns da tabela acima: a média inclui as faltas de cache de CEPs espalhados pela base.
 
 ## Armadilhas de medição
 
@@ -182,7 +194,7 @@ Para a apresentação: a mesma base em PostgreSQL (por linhas) e em DuckDB e Cli
 
 **O gerador de carga que satura antes do servidor.** Um teste de vazão mede o mais lento entre servidor, gerador e rede. Aconteceu três vezes aqui: o oha no Mac ocupou mais CPU que o servidor; o k6 usou 5,7 núcleos para gerar 78 mil req/s enquanto o servidor ficava a 41% de um; e no Linux, com 4 e 5 núcleos para o servidor, o wrk ficou sem núcleos e a vazão caiu. Antes de publicar um número de vazão, olhe a CPU dos dois lados. Se o servidor não está perto de 100% nos núcleos dele, o número é do gerador.
 
-**A máquina compartilhada entre medições.** As medições rodam no notebook do autor, com outras tarefas abertas, e o Linux é uma VM no mesmo processador. A mesma rodada de k6 deu 78 mil e 48 mil req/s; a mesma construção levou 8,3 s e 15,4 s; e o wrk com o servidor em 4 núcleos deu 908.759 req/s numa rodada e 293.526 noutra (`2026-12-12-api-http-linux.json`, ainda sem commit). O `bench.sh` atual repete cada configuração e publica a mediana. Mitigações usadas: `cep tempo` alterna os arquivos em rodadas (a carga da máquina pesa igual para todos), consultas com semente fixa, passada de aquecimento, servidor e gerador presos a núcleos separados e o `medir.sh` amarrado a um commit. Compare só números medidos na mesma rodada.
+**A máquina compartilhada entre medições.** As medições rodam num Mac mini M4 de uso diário, com outros programas abertos, e o Linux é uma VM no mesmo processador. Antes de repetir rodadas, o mesmo k6 deu 78 mil e 48 mil req/s em duas execuções, e a mesma construção variou de 6,8 s a 21,7 s. Por isso o `bench.sh` repete cada configuração e publica a mediana. Mitigações usadas: `cep tempo` alterna os arquivos em rodadas (a carga da máquina pesa igual para todos), consultas com semente fixa, passada de aquecimento, servidor e gerador presos a núcleos separados e o `medir.sh` amarrado a um commit. Compare só números medidos na mesma rodada.
 
 **Ler os bytes do texto para a medida ser honesta.** O modo em memória pode responder com fatias (`Quente::buscar`), sem copiar nada. Medir isso compararia "achar o endereço" com "achar e decodificar" no modo arquivo. A medida publicada usa `buscar_em`, que copia os cinco textos para a `Saida`, como o modo arquivo. Na esteira, a função de retorno lê o resultado, e todas as entradas e saídas passam por `black_box` para o compilador não apagar o trabalho. Na API, o gerador confere o status de cada resposta e o k6 procura `"cidade"` no corpo. Sem isso, um servidor que respondesse 404 rápido pareceria ótimo.
 

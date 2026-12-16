@@ -9,6 +9,35 @@ Saídas brutas de medições e capturas da página. Todo número publicado no RE
 
 Os arquivos `*-medicao-*` são escritos por `motor/scripts/medir.sh`; os `*-impl-*.png`, pelos testes do Playwright (`npm run e2e`); os `*-servidor-http*` e `*-k6-*`, à mão a partir dos roteiros de `motor/scripts/bench/` e de `motor/examples/carga_http.rs`. Método de cada medida: [`docs/benchmarks/`](../benchmarks/README.md).
 
+## Onde está cada número
+
+| Número publicado | Evidência |
+| :-- | :-- |
+| 6.740.232 bytes, 0 divergências em 1.209.314 CEPs | [`2026-12-12-medicao-motor.txt`](2026-12-12-medicao-motor.txt), [`…-relatorio.json`](2026-12-12-medicao-relatorio.json) |
+| Consulta: 875 ns no arquivo, 42 ns em memória, 18 ns em esteira | [`2026-12-12-medicao-motor.txt`](2026-12-12-medicao-motor.txt) |
+| PostgreSQL: 136,5 MB e 84,7 µs | [`2026-12-12-medicao-banco.json`](2026-12-12-medicao-banco.json) |
+| DuckDB e ClickHouse | [`2026-12-13-bancos-colunares.json`](2026-12-13-bancos-colunares.json) |
+| API HTTP: 468.265 req/s em 1 núcleo | [`2026-12-12-api-http-linux.json`](2026-12-12-api-http-linux.json) |
+| SDKs (C#, Java, Node.js, PHP) e a ABI em C | `sdks/<sdk>/dados/bench.json` e `cep-ffi/dados/bench.json`, pelo roteiro de [`sdks/BENCH.md`](../../sdks/BENCH.md) |
+
+Tudo foi medido num Mac mini M4 (Apple Silicon, arm64); medições em x86-64 ainda estão por vir.
+
+## 2026-12-15: capturas refeitas da apresentação
+
+| Arquivo | O que mostra |
+| :-- | :-- |
+| [`2026-12-15-impl-projeto-08-memoria.png`](2026-12-15-impl-projeto-08-memoria.png) | O slide dos dois jeitos de consultar (arquivo e memória), lado a lado. |
+| [`2026-12-15-impl-projeto-21-fecho.png`](2026-12-15-impl-projeto-21-fecho.png) | O fechamento da apresentação, separando o "20× menor" do "2.017× mais rápido". |
+
+## 2026-12-13: bancos colunares e apresentação do projeto
+
+| Arquivo | O que prova |
+| :-- | :-- |
+| [`2026-12-13-bancos-colunares.json`](2026-12-13-bancos-colunares.json) | `bench/colunares.sh`: PostgreSQL com 109,2 MB de tabela e 27,2 MB de índice, linha média de 82 B (58 de dados); DuckDB 2.0.1 com 22,8 MB sem índice e 53,0 MB com chave primária (p50 de 1,12 ms e 223 µs); ClickHouse 25.8 com 20,4 MB e 1,18 ms de média; 72,1% do texto do CSV é repetição. Fonte de `dados/bancos.json`. |
+| `2026-12-13-impl-projeto-*.png` (11 quadros) | Os slides da apresentação do projeto (`?apresentacao=projeto`), fotografados pelo Playwright, que também confere que nenhum quadro passa do palco 16:9. |
+| `2026-12-13-impl-{consulta,cascata,comparacao,composicao,api}-{1920,360}.png` | As seções da página em 1920×1080 e em 360 px, sem rolagem horizontal. |
+| `2026-12-13-impl-video-*.png` (8 quadros) | O modo de apresentação 16:9 da página. |
+
 ## 2026-12-12: motor integrado (6.740.232 B) e API HTTP
 
 Base OpenCEP 2.0.1, 1.209.314 CEPs. Máquina: Apple M4, macOS; os testes de API no Linux usam o OrbStack no mesmo processador.
@@ -20,8 +49,6 @@ Base OpenCEP 2.0.1, 1.209.314 CEPs. Máquina: Apple M4, macOS; os testes de API 
 | [`2026-12-12-medicao-motor.txt`](2026-12-12-medicao-motor.txt) | A cascata com 11 técnicas (12 etapas contando o CSV) até 6.740.232 B; a conferência (1.209.314 CEPs, 0 divergências) nos dois modos; consulta no arquivo com p50 875 ns; modo em memória com p50 42 ns, média 55 ns, lote 42 ns, esteira 18 ns, 29.184.951 B e carga em 317 ms; CSV com p50 15,1 ms. |
 | [`2026-12-12-medicao-relatorio.json`](2026-12-12-medicao-relatorio.json) | O mesmo, com detalhe: bytes de cada seção em cada etapa da cascata, formato escolhido por coluna, 1.198.922 linhas, 10.392 CEPs gerais, 5.882 faixas, rastros dos 11 CEPs da página (bytes por passo e páginas tocadas) e a máquina (Mac16,10, 16 GB, páginas de 16 KB). |
 | [`2026-12-12-medicao-banco.json`](2026-12-12-medicao-banco.json) | PostgreSQL 17.12 com a mesma base: 136.503.296 B e p50 de 84,7 µs em 20 mil consultas. |
-| [`2026-12-13-bancos-colunares.json`](2026-12-13-bancos-colunares.json) | `bench/colunares.sh`: PostgreSQL com 109,2 MB de tabela e 27,2 MB de índice, linha média de 82 B (58 de dados); DuckDB 2.0.1 com 22,8 MB sem índice e 53,0 MB com chave primária (p50 de 1,12 ms e 223 µs); ClickHouse 25.8 com 20,4 MB e 1,18 ms de média; 72,1% do texto do CSV é repetição. Fonte da apresentação do projeto (`dados/bancos.json`). |
-| `2026-12-13-impl-projeto-*.png` | Os slides novos da apresentação do projeto (`?apresentacao=projeto`), fotografados pelo teste do Playwright, que também confere que nenhum quadro passa do palco 16:9. |
 
 ### API HTTP
 
@@ -40,16 +67,16 @@ Base OpenCEP 2.0.1, 1.209.314 CEPs. Máquina: Apple M4, macOS; os testes de API 
 
 | Arquivo | O que prova |
 | :-- | :-- |
-| [`2026-12-12-impl-consulta-1920.png`](2026-12-12-impl-consulta-1920.png), [`…-360.png`](2026-12-12-impl-consulta-360.png) | Consulta e caminho da busca em 1920×1080 e em 360 px, sem rolagem horizontal (PRD-001, A5, R8). |
-| [`2026-12-12-impl-cascata-1920.png`](2026-12-12-impl-cascata-1920.png), [`…-360.png`](2026-12-12-impl-cascata-360.png) | A cascata com as etapas medidas, em 1920×1080 e em barras horizontais no celular (R3, R4, R8). |
-| [`2026-12-12-impl-comparacao-1920.png`](2026-12-12-impl-comparacao-1920.png), [`…-360.png`](2026-12-12-impl-comparacao-360.png) | A comparação com CSV, PostgreSQL e o motor em memória, com máquina e método (R5, C4). |
-| [`2026-12-12-impl-video-01-abertura.png`](2026-12-12-impl-video-01-abertura.png) | Modo de apresentação 16:9: quadro de abertura (R7, C5). |
+| [`2026-12-12-impl-consulta-1920.png`](2026-12-12-impl-consulta-1920.png), [`…-360.png`](2026-12-12-impl-consulta-360.png) | Consulta e caminho da busca em 1920×1080 e em 360 px, sem rolagem horizontal. |
+| [`2026-12-12-impl-cascata-1920.png`](2026-12-12-impl-cascata-1920.png), [`…-360.png`](2026-12-12-impl-cascata-360.png) | A cascata com as etapas medidas, em 1920×1080 e em barras horizontais no celular. |
+| [`2026-12-12-impl-comparacao-1920.png`](2026-12-12-impl-comparacao-1920.png), [`…-360.png`](2026-12-12-impl-comparacao-360.png) | A comparação com CSV, PostgreSQL e o motor em memória, com máquina e método. |
+| [`2026-12-12-impl-video-01-abertura.png`](2026-12-12-impl-video-01-abertura.png) | Modo de apresentação 16:9: quadro de abertura. |
 | [`2026-12-12-impl-video-05-passo-3.png`](2026-12-12-impl-video-05-passo-3.png) | Apresentação: 3º passo do caminho da busca. |
 | [`2026-12-12-impl-video-08-total-lido.png`](2026-12-12-impl-video-08-total-lido.png) | Apresentação: total de bytes lidos contra o tamanho do arquivo. |
 | [`2026-12-12-impl-video-11-cascata-front-coding.png`](2026-12-12-impl-video-11-cascata-front-coding.png) | Apresentação: a cascata na etapa de front-coding. |
-| [`2026-12-12-impl-composicao-1920.png`](2026-12-12-impl-composicao-1920.png), [`…-360.png`](2026-12-12-impl-composicao-360.png) | **Em andamento, ainda sem commit.** A composição do arquivo final, seção por seção. |
-| [`2026-12-12-impl-api-1920.png`](2026-12-12-impl-api-1920.png), [`…-360.png`](2026-12-12-impl-api-360.png) | **Em andamento, ainda sem commit.** A seção da API HTTP, com a vazão por núcleo. |
-| [`2026-12-12-impl-video-21-composicao.png`](2026-12-12-impl-video-21-composicao.png), [`…-22-comparacao.png`](2026-12-12-impl-video-22-comparacao.png), [`…-23-api.png`](2026-12-12-impl-video-23-api.png), [`…-24-fecho.png`](2026-12-12-impl-video-24-fecho.png) | **Em andamento, ainda sem commit.** Apresentação: composição, comparação, API e fecho. Substituem os quadros `…-21-comparacao.png` e `…-22-fecho.png` do commit 4af7f92, que estão marcados para remoção. |
+| [`2026-12-12-impl-composicao-1920.png`](2026-12-12-impl-composicao-1920.png), [`…-360.png`](2026-12-12-impl-composicao-360.png) | A composição do arquivo final, seção por seção. |
+| [`2026-12-12-impl-api-1920.png`](2026-12-12-impl-api-1920.png), [`…-360.png`](2026-12-12-impl-api-360.png) | A seção da API HTTP, com a vazão por núcleo. |
+| [`2026-12-12-impl-video-21-composicao.png`](2026-12-12-impl-video-21-composicao.png), [`…-22-comparacao.png`](2026-12-12-impl-video-22-comparacao.png), [`…-23-api.png`](2026-12-12-impl-video-23-api.png), [`…-24-fecho.png`](2026-12-12-impl-video-24-fecho.png) | Apresentação: composição, comparação, API e fecho. |
 
 ## 2026-12-11: primeira medição real e primeira versão da página
 
@@ -67,10 +94,8 @@ Rodada anterior, substituída pela de 2026-12-12. Fica como histórico de onde o
 
 | Arquivo | O que prova |
 | :-- | :-- |
-| [`2026-12-11-impl-consulta-1920.png`](2026-12-11-impl-consulta-1920.png), [`…-360.png`](2026-12-11-impl-consulta-360.png) | A5 parcial: consulta e caminho em 1920×1080 e em 360 px. |
-| [`2026-12-11-impl-cascata-1920.png`](2026-12-11-impl-cascata-1920.png), [`…-360.png`](2026-12-11-impl-cascata-360.png) | A5 parcial, R3, R4: cascata com explicação e exemplo; barras horizontais no celular. |
-| [`2026-12-11-impl-comparacao-1920.png`](2026-12-11-impl-comparacao-1920.png), [`…-360.png`](2026-12-11-impl-comparacao-360.png) | R5 e C4 parciais: seção de comparação com máquina e método. |
-| [`2026-12-11-impl-video-01-abertura.png`](2026-12-11-impl-video-01-abertura.png), [`…-05-passo-3.png`](2026-12-11-impl-video-05-passo-3.png), [`…-08-total-lido.png`](2026-12-11-impl-video-08-total-lido.png), [`…-11-cascata-front-coding.png`](2026-12-11-impl-video-11-cascata-front-coding.png), [`…-17-comparacao.png`](2026-12-11-impl-video-17-comparacao.png), [`…-18-fecho.png`](2026-12-11-impl-video-18-fecho.png) | R7, C5: palco 16:9 com avanço por teclado, sem carregamento depois da abertura. |
-
-## O que ainda falta registrar
+| [`2026-12-11-impl-consulta-1920.png`](2026-12-11-impl-consulta-1920.png), [`…-360.png`](2026-12-11-impl-consulta-360.png) | Consulta e caminho em 1920×1080 e em 360 px. |
+| [`2026-12-11-impl-cascata-1920.png`](2026-12-11-impl-cascata-1920.png), [`…-360.png`](2026-12-11-impl-cascata-360.png) | Cascata com explicação e exemplo; barras horizontais no celular. |
+| [`2026-12-11-impl-comparacao-1920.png`](2026-12-11-impl-comparacao-1920.png), [`…-360.png`](2026-12-11-impl-comparacao-360.png) | Seção de comparação com máquina e método. |
+| [`2026-12-11-impl-video-01-abertura.png`](2026-12-11-impl-video-01-abertura.png), [`…-05-passo-3.png`](2026-12-11-impl-video-05-passo-3.png), [`…-08-total-lido.png`](2026-12-11-impl-video-08-total-lido.png), [`…-11-cascata-front-coding.png`](2026-12-11-impl-video-11-cascata-front-coding.png), [`…-17-comparacao.png`](2026-12-11-impl-video-17-comparacao.png), [`…-18-fecho.png`](2026-12-11-impl-video-18-fecho.png) | Palco 16:9 com avanço por teclado, sem carregamento depois da abertura. |
 

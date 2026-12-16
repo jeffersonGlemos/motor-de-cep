@@ -1,0 +1,10 @@
+{
+  "name": "@motor-de-cep/node-win32-x64-msvc",
+  "version": "0.1.0",
+  "description": "Biblioteca nativa do motor de CEP (cep.dll) para win32 x64. Instalada pelo @motor-de-cep/node.",
+  "license": "MIT",
+  "os": ["win32"],
+  "cpu": ["x64"],
+  "files": ["cep.dll"],
+  "main": "cep.dll"
+}

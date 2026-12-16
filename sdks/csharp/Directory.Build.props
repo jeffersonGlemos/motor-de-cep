@@ -1,0 +1,12 @@
+<Project>
+  <!-- Configuração comum aos projetos do SDK de C#. -->
+  <PropertyGroup>
+    <!-- Raiz do repositório (sdks/csharp/../../). Daqui vêm a libcep e as bases de amostra. -->
+    <RaizRepo>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../'))</RaizRepo>
+    <PastaLibcep>$(RaizRepo)cep-ffi/target/release/</PastaLibcep>
+    <PastaAmostras>$(RaizRepo)cep-ffi/testes/</PastaAmostras>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

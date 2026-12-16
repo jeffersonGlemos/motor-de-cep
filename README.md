@@ -21,8 +21,9 @@
 <p align="center">
   <a href="#-benchmark-motor-contra-postgresql-duckdb-e-clickhouse">📊 Benchmark</a> ·
   <a href="docs/comecar.md">🚀 Reproduzir</a> ·
-  <a href="docs/arquitetura/index.md">🧩 Arquitetura</a> ·
-  <a href="docs/apresentacao/index.md">🎬 Apresentação</a> ·
+  <a href="docs/arquitetura/README.md">🧩 Arquitetura</a> ·
+  <a href="sdks/README.md">🔌 SDKs</a> ·
+  <a href="docs/apresentacao/README.md">🎬 Apresentação</a> ·
   <a href="docs/dados-e-direitos.md">⚖️ Dados e direitos</a>
 </p>
 
@@ -72,6 +73,12 @@ Método, comandos e arquivos de evidência estão em [benchmarks](docs/benchmark
 
 A página interativa mostra o caminho de cada consulta: para achar a Avenida Paulista, o motor lê **666 bytes** de um arquivo de 6,7 MB, cerca de 0,01% da base. Cada passo diz qual técnica foi usada e quantos bytes ela leu.
 
+<p align="center">
+  <img src="docs/imagens/infografico-arquitetura.png" alt="Arquitetura: o OpenCEP vira um CSV de 77 MB, o cep construir gera a base.cep de 6,7 MB, e dela leem o modo arquivo (875 ns), o modo em memória (42 ns), a linha de comando, a API HTTP, a página interativa e a ABI em C com os SDKs" width="100%">
+</p>
+
+O mesmo arquivo serve a todos: a linha de comando, a API HTTP, a página e os SDKs. A visão completa está em [arquitetura](docs/arquitetura/README.md).
+
 ## 🧠 Por que cabe em 6,7 MB
 
 <p align="center">
@@ -85,7 +92,7 @@ Um banco de dados por linhas guarda cada CEP como uma linha completa: "SP" apare
 | 📚 **Dicionário** | Cada texto distinto é guardado uma vez; a linha guarda só um número. |
 | ✂️ **Front-coding e Huffman** | Nomes em ordem guardam só o que muda; letras comuns viram códigos de poucos bits. |
 | 🧮 **RLE, bitpack e corridas** | Cada coluna usa a compressão que a deixa menor. |
-| 🪜 **Elias-Fano e lacunas** | A lista de CEPs vira os saltos de um para o seguinte, a cerca de 3 bits por CEP. |
+| 🪜 **Elias-Fano e lacunas** | A lista de CEPs vira os saltos de um para o seguinte, com cerca de 3 bits por CEP depois do Huffman nas lacunas. |
 | 🗺️ **Faixas de município** | A cidade sai da faixa de CEPs, sem precisar de coluna própria. |
 | 🗂️ **mmap** | O arquivo é lido no lugar, sem copiar e sem carregar a base inteira. |
 
@@ -114,7 +121,7 @@ flowchart LR
 
 ```sh
 ./reproduzir.sh              # baixa o OpenCEP, constrói, confere, mede e gera os dados da página
-./reproduzir.sh --sem-banco  # o mesmo, sem Docker
+./reproduzir.sh --sem-banco  # sem Docker: para antes do PostgreSQL e não gera a página
 ```
 
 Requisitos: **Rust 1.85+** e **Python 3**. Opcionais: **Docker**, para comparar com o PostgreSQL, e **Node.js 20+**, para a página. O passo a passo está em [`docs/comecar.md`](docs/comecar.md).
@@ -124,6 +131,14 @@ motor/target/release/cep buscar dados-opencep/base.cep 01310-100
 motor/target/release/cep servir --arquivo dados-opencep/base.cep && curl localhost:8080/cep/01310100
 npm install && npm run dev   # a página, em http://localhost:5173
 ```
+
+## 🔌 Use na sua linguagem
+
+<p align="center">
+  <img src="sdks/imagens/infografico-sdks.png" alt="Uma consulta em memória por linguagem: Rust direto 70 ns, C pela ABI 188 ns, Java 529 ns, C# 549 ns, Node.js 857 ns, PHP 1,29 µs e PostgreSQL 85 µs" width="100%">
+</p>
+
+O motor também é uma biblioteca em C ([`cep-ffi`](cep-ffi/README.md)), com SDKs finos para **C#**, **Java**, **Node.js** e **PHP** em [`sdks/`](sdks/README.md). Todos abrem a mesma base, guardam uma cópia só por processo e trocam a base sem derrubar consultas em andamento. Os pacotes ainda não foram publicados nos repositórios de cada linguagem; por enquanto, compile a partir deste repositório.
 
 ## 🎬 Apresentação
 
@@ -136,16 +151,22 @@ São 21 slides gerados a partir da própria página, com o roteiro de fala nas n
 
 ## 📂 Estrutura
 
+<p align="center">
+  <img src="docs/imagens/infografico-repositorio.png" alt="O mapa do repositório: motor, cep-ffi, sdks, página, dados, docs, reproduzir.sh, testes e scripts" width="100%">
+</p>
+
 ```
 .
 ├── reproduzir.sh    um comando: base → arquivo → conferência → medição → dados da página
 ├── motor/           motor em Rust (crate cep-motor, binário cep): formato, modo em memória, API HTTP
 │   └── scripts/     preparar a base, medir, gerar os dados da página, bench/
 ├── src/, index.html página interativa (Vite + TypeScript, sem framework)
+├── cep-ffi/         ABI em C (libcep + cep.h): a mesma base em qualquer linguagem
+├── sdks/            SDKs de C#, Java, Node.js e PHP sobre a ABI, com benchmarks
 ├── dados/           JSON da página: agregados e 11 CEPs de exemplo
 ├── tests/, e2e/     Vitest e Playwright
-├── scripts/         PowerPoint da apresentação
-└── docs/            site do projeto: arquitetura, benchmarks, evidências, decisões, apresentação
+├── scripts/         infográficos e PowerPoint da apresentação
+└── docs/            site do projeto: arquitetura, benchmarks, evidências, apresentação
 ```
 
 ## 🛠️ Desenvolvimento

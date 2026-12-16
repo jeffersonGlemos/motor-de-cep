@@ -6,7 +6,7 @@ nav_order: 3
 
 # API HTTP (`cep servir`)
 
-`GET /cep/01310100` responde JSON direto do [modo em memória](modo-em-memoria.md). O servidor é próprio, sem framework, escrito sobre `mio` (laço de eventos) e `socket2` (opções do socket). Código: `motor/src/servidor.rs`. Decisão: [ADR-0003](../decisoes/ADR-0003-api-http-propria.md).
+`GET /cep/01310100` responde JSON direto do [modo em memória](modo-em-memoria.md). O servidor é próprio, sem framework, escrito sobre `mio` (laço de eventos) e `socket2` (opções do socket). Código: `motor/src/servidor.rs`.
 
 ```sh
 cep servir --arquivo base.cep --endereco 127.0.0.1:8080 --threads 4
@@ -71,6 +71,8 @@ HTTP/1.1 404 Not Found
 
 ## Desenho
 
+![Uma thread por núcleo, cada uma com seu socket na mesma porta, consultando o modo em memória sem trava; 468 mil requisições por segundo num núcleo](imagens/infografico-api.png)
+
 ```mermaid
 %% título: uma thread por núcleo, cada uma com seu socket na mesma porta
 flowchart LR
@@ -105,7 +107,7 @@ Do [benchmark](../benchmarks/README.md#api-http) de 2026-12-12:
 ## Limites conhecidos
 
 - Sem TLS, autenticação, limite de taxa ou log de acesso: a ideia é ficar atrás de um proxy reverso.
-- Sem recarga da base com o servidor no ar: trocar a base hoje é reiniciar o processo. A proposta de recarga está no [ADR-0004](../decisoes/ADR-0004-atualizacao-por-reconstrucao.md).
+- Sem recarga da base com o servidor no ar: trocar a base hoje é reiniciar o processo. O plano é reconstruir o arquivo inteiro e trocá-lo de forma atômica (`rename`), como já fazem os SDKs com `recarregar()`.
 - Sem rotas de busca por endereço ou por cidade: só CEP → endereço.
 
 ## Testes

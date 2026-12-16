@@ -1,0 +1,10 @@
+{
+  "name": "@motor-de-cep/node-darwin-x64",
+  "version": "0.1.0",
+  "description": "Biblioteca nativa do motor de CEP (libcep.dylib) para darwin x64. Instalada pelo @motor-de-cep/node.",
+  "license": "MIT",
+  "os": ["darwin"],
+  "cpu": ["x64"],
+  "files": ["libcep.dylib"],
+  "main": "libcep.dylib"
+}

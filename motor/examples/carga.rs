@@ -6,7 +6,7 @@ fn main() {
     let m = cep_motor::Motor::abrir(&mm).unwrap();
     for _ in 0..3 {
         let t = Instant::now();
-        let x = m.exportar();
+        let x = m.exportar().unwrap();
         let a = t.elapsed();
         let t = Instant::now();
         let q = cep_motor::Quente::novo(x);

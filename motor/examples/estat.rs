@@ -3,7 +3,7 @@ use cep_motor::Motor;
 fn main() {
     let f = std::fs::File::open(std::env::args().nth(1).unwrap()).unwrap();
     let mm = unsafe { memmap2::Mmap::map(&f).unwrap() };
-    let x = Motor::abrir(&mm).unwrap().exportar();
+    let x = Motor::abrir(&mm).unwrap().exportar().unwrap();
     let n = x.ceps.len();
     println!("linhas {n}, municípios {}, faixas {}", x.municipios.len(), x.faixas.len());
     for (nome, c) in [("logradouro", &x.logradouro), ("complemento", &x.complemento), ("bairro", &x.bairro)] {

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Benchmark do roteiro comum (sdks/BENCH.md). Rode em Release (veja bench/Program.cs). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>MotorDeCep.Bench</AssemblyName>
+    <RootNamespace>MotorDeCep.Bench</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../src/MotorDeCep/MotorDeCep.csproj" />
+  </ItemGroup>
+
+  <!-- A libcep do build local do cep-ffi vai para a pasta de saída. -->
+  <ItemGroup>
+    <None Include="$(PastaLibcep)libcep.dylib" Condition="Exists('$(PastaLibcep)libcep.dylib')" Link="libcep.dylib" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PastaLibcep)libcep.so" Condition="Exists('$(PastaLibcep)libcep.so')" Link="libcep.so" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PastaLibcep)cep.dll" Condition="Exists('$(PastaLibcep)cep.dll')" Link="cep.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>

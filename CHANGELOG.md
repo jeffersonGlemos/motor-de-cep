@@ -4,6 +4,9 @@ Mudanças do projeto por data, a partir do histórico do git. Os números são o
 
 ## 2026-12-15
 
+- ABI em C (`cep-ffi`, ABI 1.0): biblioteca `libcep` com cabeçalho `cep.h`, uma instância da base por processo, troca de base por `rename` e teste em C com AddressSanitizer e ThreadSanitizer.
+- SDKs de C#, Java, Node.js e PHP sobre a ABI (`sdks/`), com testes, exemplos e benchmarks no mesmo roteiro (`sdks/BENCH.md`), cada um com seus infográficos.
+- Documentação reorganizada para publicação: índice em cada pasta, infográficos da arquitetura gerados dos dados medidos (`scripts/infograficos-docs.mjs`) e as ilustrações das técnicas no formato do arquivo.
 - Licença MIT (`LICENSE`); o README e o rodapé do site deixam claro que ela vale para o código, e não para os dados dos Correios.
 - Apresentação: o slide da memória mostra os dois jeitos de consultar lado a lado (6,7 MB no arquivo, 875 ns; 29,2 MB em memória, 42 ns), e o fechamento separa o "20× menor" do arquivo do "2.017× mais rápido" em memória. PowerPoint e roteiro refeitos.
 - Infográficos do benchmark (tempo, tamanho e resumo) contra PostgreSQL, DuckDB, ClickHouse e CSV, gerados dos dados medidos por `scripts/infograficos.mjs`; abrem o README, o site e a página de benchmarks.
@@ -24,7 +27,7 @@ Mudanças do projeto por data, a partir do histórico do git. Os números são o
 
 ### Motor integrado: 6.740.232 B
 
-- Quatro especialistas em paralelo (branches E, C, R e M) e um integrador. O arquivo vai de 8.230.816 B para 6.740.232 B sem a leitura do arquivo ficar mais lenta (p50 875 ns).
+- Quatro linhas de otimização desenvolvidas em paralelo e integradas no formato 6. O arquivo vai de 8.230.816 B para 6.740.232 B sem a leitura do arquivo ficar mais lenta (p50 875 ns).
 - Integração: modo em memória com mapa de bits, linha de 6 B e esteira (8675fe3); velocidade sobre o formato novo (67f51ef); colunas por contexto (2d05dd9); escolha do menor formato (996f192).
 - Página com o motor integrado: 12 etapas na cascata, 42 ns em memória e PostgreSQL 17 a 84,7 µs (4af7f92).
 - Técnicas novas no motor:
@@ -49,12 +52,11 @@ Mudanças do projeto por data, a partir do histórico do git. Os números são o
 
 ### Página
 
-- Fatias 1 e 2: esqueleto, contrato de dados, consulta e caminho da busca (ecc8206).
-- Fatia 3: cascata de tamanho, do CSV ao arquivo final (2c9b759).
-- Fatia 4: modo de vídeo 16:9 com avanço por teclado (56d8b13).
-- Fatia 5: comparação com CSV e banco de dados (2fa73da).
+- Esqueleto, contrato de dados, consulta e caminho da busca (ecc8206).
+- Cascata de tamanho, do CSV ao arquivo final (2c9b759).
+- Modo de vídeo 16:9 com avanço por teclado (56d8b13).
+- Comparação com CSV e banco de dados (2fa73da).
 
-### Documentos
+### Início
 
-- PRD-001 aprovado (de8d7a6) e TDD-001 (7270ad9).
-- Início do projeto (f94b592).
+- Proposta e desenho técnico da página aprovados (de8d7a6, 7270ad9); início do projeto (f94b592).

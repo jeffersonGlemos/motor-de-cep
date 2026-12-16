@@ -1,0 +1,125 @@
+{
+  "base": {
+    "bytes": 6740232,
+    "ceps": 1209314
+  },
+  "consultas": 200000,
+  "linguagem": "Rust",
+  "maquina": "Apple M4 (Mac16,10)",
+  "medidas": {
+    "abrir_fechar_arquivo": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "µs",
+      "valor": 575.8
+    },
+    "carga_memoria": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "ms",
+      "valor": 427.4
+    },
+    "numero_arquivo": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "ns",
+      "valor": 1314.6
+    },
+    "numero_memoria": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "ns",
+      "valor": 187.5
+    },
+    "reabrir": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "µs",
+      "valor": 8.0
+    },
+    "rust_arquivo": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "ns",
+      "valor": 1336.2
+    },
+    "rust_memoria": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "ns",
+      "valor": 69.9
+    },
+    "texto_arquivo": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "ns",
+      "valor": 1427.9
+    },
+    "texto_memoria": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "ns",
+      "valor": 214.4
+    },
+    "vazia": {
+      "conferido": true,
+      "origem": {
+        "comando": "cep-ffi: cargo run --release --example bench",
+        "commit": "87d58a2",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      },
+      "unidade": "ns",
+      "valor": 0.8
+    }
+  },
+  "metodo": "200 mil CEPs sorteados (cep-ffi/examples/consultas.rs), 15 rodadas, mediana; ver sdks/BENCH.md",
+  "ponte": "chamada direta às funções da ABI em C (como um programa C)",
+  "rodadas": 15,
+  "sdk": "referencia"
+}

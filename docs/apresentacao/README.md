@@ -10,7 +10,7 @@ Uma apresentação de 8 a 10 minutos que vai do banco de dados por linhas ao ban
 
 | Formato | Onde |
 | :-- | :-- |
-| Na página, com teclado | [demo/?apresentacao=projeto](../demo/?apresentacao=projeto): → ou espaço avançam, ← volta, `f` põe em tela cheia |
+| Na página, com teclado | [demo/?apresentacao=projeto](../demo/?apresentacao=projeto) (no site publicado; localmente, `npm run dev` e abra `http://localhost:5173/?apresentacao=projeto`): → ou espaço avançam, ← volta, `f` põe em tela cheia |
 | PowerPoint, com a fala nas notas | [`motor-de-cep.pptx`](motor-de-cep.pptx) |
 | Fala de cada slide | [Roteiro](roteiro.md) |
 
@@ -22,4 +22,4 @@ Uma apresentação de 8 a 10 minutos que vai do banco de dados por linhas ao ban
 
 ![Slide: tempo de uma consulta por CEP](../imagens/slide-velocidade.jpg)
 
-O PowerPoint é gerado a partir da página por `scripts/apresentacao_pptx.sh`, que precisa do `python-pptx`. Por isso, página, site e slides mostram sempre os mesmos números.
+O PowerPoint é gerado a partir da página por `scripts/apresentacao_pptx.sh`, que precisa do `python-pptx` (`pip install python-pptx`). Por isso, página, site e slides mostram sempre os mesmos números.

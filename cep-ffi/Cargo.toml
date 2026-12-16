@@ -1,0 +1,26 @@
+[package]
+name = "cep-ffi"
+version = "0.1.0"
+edition = "2024"
+description = "ABI em C do motor de CEP (ADR-0005): handle opaco, buffer do chamador, erros por código"
+license = "MIT"
+
+[lib]
+name = "cep"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+cep-motor = { path = "../motor", default-features = false }
+memmap2 = "0.9"
+
+# Crate próprio, fora do workspace do motor: o perfil daqui vale só para a biblioteca da FFI.
+# panic = "unwind" (o padrão) é obrigatório: toda função exportada roda dentro de catch_unwind,
+# e com "abort" um pânico derrubaria a JVM, o CLR ou o Node que carregou a biblioteca.
+# O binário `cep` continua com panic = "abort" no motor/Cargo.toml.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+
+[dev-dependencies]
+serde_json = "1"

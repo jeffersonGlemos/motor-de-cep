@@ -16,6 +16,7 @@ Com o OpenCEP 2.0.1 (1.209.314 CEPs, 5.882 faixas de município), o arquivo tem 
 ## Compilar e testar
 
 ```sh
+cd motor
 cargo build --release          # motor/target/release/cep
 cargo test --release           # testes de unidade e o teste do servidor pela rede
 cargo build --release --no-default-features   # sem o cliente PostgreSQL (tira o medir-banco)
@@ -25,7 +26,7 @@ O perfil `release` usa `lto = "fat"`, `codegen-units = 1` e `panic = "abort"`. A
 
 ## Entrada
 
-O motor lê dois arquivos TSV (UTF-8, sem cabeçalho), escritos por `scripts/preparar_opencep.py`:
+O motor lê dois arquivos TSV (UTF-8, sem cabeçalho), escritos por `motor/scripts/preparar_opencep.py`:
 
 | Arquivo | Colunas |
 | :-- | :-- |
@@ -104,7 +105,7 @@ Sobe a API HTTP sobre o modo em memória, uma thread por núcleo (padrão: todos
 
 ```sh
 cep servir --arquivo base.cep --endereco 0.0.0.0:8080 --threads 4
-# cep servir: 29 MB em memória, carga 428 ms, 4 threads em http://0.0.0.0:8080/cep/01310100
+# cep servir: 29 MB em memória, carga 428 ms (ler o arquivo + decodificar), 4 threads em http://0.0.0.0:8080/cep/01310100
 ```
 
 O arquivo é lido uma vez e decodificado; depois disso não precisa mais ficar mapeado. Detalhes na seção [API HTTP](#api-http).
@@ -128,7 +129,7 @@ Compara o tempo de consulta de vários arquivos em 7 rodadas alternadas (a carga
 
 Carrega o `base.csv` numa tabela do PostgreSQL (`cep integer PRIMARY KEY`), roda `VACUUM ANALYZE` e mede 20 mil consultas preparadas (`SELECT … WHERE cep = $1`) depois de 2 mil de aquecimento. Imprime JSON com o tamanho (`pg_total_relation_size`), a versão e os percentis. Precisa da feature `banco`.
 
-### Variáveis de investigação
+### Variáveis de investigação (para quem desenvolve o motor)
 
 Não mudam o arquivo padrão; servem para comparar alternativas: `CEP_FORMATO_<CAMPO>` (força o formato de uma coluna, ex.: `CEP_FORMATO_BAIRRO=RLE+ocorrência`), `CEP_PESO` (peso de tempo na escolha do formato; padrão 0), `CEP_BLOCO_RUAS`, `CEP_BLOCO_COMP`, `CEP_BLOCO_BAIRRO`, `CEP_BLOCO_MUN`, `CEP_BLOCO_CHAVES`, `CEP_LAC_MODO`, `CEP_CONTEXTOS`, `CEP_SEM_COMPL`, `CEP_SEM_VARIAVEL` e `CEP_DEPURAR`.
 
@@ -138,7 +139,7 @@ Não mudam o arquivo padrão; servem para comparar alternativas: `CEP_FORMATO_<C
 | :-- | :-- | :-- |
 | Como abre | `Motor::abrir(&mmap)`: lê o cabeçalho e os índices das seções; nada é copiado | `Quente::novo(motor.exportar())`: decodifica tudo uma vez |
 | Memória | as páginas do arquivo que a consulta toca (6,7 MB no total) | 29.184.951 B |
-| Abertura | só lê o cabeçalho e monta os leitores das seções (não medida) | 317 ms |
+| Abertura | lê o cabeçalho e monta os leitores das seções: ~0,6 ms na base nacional ([`sdks/`](../sdks/README.md)) | 317 ms |
 | Consulta (p50) | 875 ns | 42 ns (18 ns por CEP em lote com prefetch) |
 | Para quê | processo curto, função serverless, pouca RAM, rastro da consulta | servidor de longa duração, vazão máxima |
 
@@ -222,7 +223,7 @@ if let Consulta::Endereco { logradouro, bairro, cidade, uf, .. } = quente.buscar
 | `src/rastro.rs` | Registro dos bytes lidos por passo |
 | `src/main.rs` | A linha de comando |
 | `examples/` | `bancada` (A/B do modo arquivo), `etapas` e `perfil` (tempo por etapa), `memoria` (variantes do modo em memória), `carga_http` (gerador de carga leve com pipelining), `carga`, `estat`, `ordem` (investigações) |
-| `scripts/` | `preparar_opencep.py`, `preparar.sh` (CNEFE), `medir.sh`, `gerar_dados.py`, `bench/` |
+| `scripts/` | `preparar_opencep.py`, `preparar.sh` (base alternativa: endereços do CNEFE 2022, do IBGE), `medir.sh`, `gerar_dados.py`, `bench/` |
 
 ## Licença
 

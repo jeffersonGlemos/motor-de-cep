@@ -1,0 +1,103 @@
+{
+  "sdk": "node",
+  "linguagem": "Node.js 20.19.0",
+  "ponte": "koffi 3.5.0",
+  "maquina": "Apple M4 (Mac16,10), 16 GB, macOS 27.2.1",
+  "base": {
+    "ceps": 1209314,
+    "bytes": 6740232
+  },
+  "metodo": "200 mil CEPs sorteados (cep-ffi/examples/consultas.rs), 15 rodadas, mediana; ver sdks/BENCH.md",
+  "rodadas": 15,
+  "consultas": 200000,
+  "medidas": {
+    "vazia": {
+      "valor": 13.4,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/node: npm run bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "numero_memoria": {
+      "valor": 857.4,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/node: npm run bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "numero_arquivo": {
+      "valor": 2055.7,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/node: npm run bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "texto_memoria": {
+      "valor": 920.4,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/node: npm run bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "texto_arquivo": {
+      "valor": 2194.1,
+      "unidade": "ns",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/node: npm run bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "carga_memoria": {
+      "valor": 456.8,
+      "unidade": "ms",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/node: npm run bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "reabrir": {
+      "valor": 6.5,
+      "unidade": "µs",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/node: npm run bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    },
+    "abrir_fechar_arquivo": {
+      "valor": 575.5,
+      "unidade": "µs",
+      "conferido": true,
+      "origem": {
+        "commit": "87d58a2",
+        "comando": "sdks/node: npm run bench",
+        "data": "2026-12-15",
+        "fonte": "medicao"
+      }
+    }
+  }
+}

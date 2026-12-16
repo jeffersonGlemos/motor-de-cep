@@ -14,6 +14,8 @@ O arquivo é um cabeçalho de 40 bytes seguido de seções em sequência, cada u
 
 Uma **linha** é um CEP com endereço. Os 10.392 CEPs gerais (sem logradouro próprio) não viram linha: ficam só nas faixas de município. Por isso o arquivo tem 1.198.922 linhas para 1.209.314 CEPs.
 
+![As seções do arquivo em ordem de tamanho: nomes de rua 4.947 KB, complementos 764 KB, bairros 469 KB, CEPs 453 KB, municípios 58 KB e faixas 49 KB](imagens/infografico-secoes.png)
+
 ```mermaid
 %% título: seções do arquivo .cep, em ordem, com os bytes de cada uma
 flowchart LR
@@ -56,11 +58,13 @@ Se as faixas estiverem desligadas, entra uma seção **município** (uma coluna 
 
 ### `VERSAO`
 
-`VERSAO = 6` é a integração das otimizações de 2026-12-12 (dicionário e colunas de uma branch, corridas, complemento por contexto e ids variáveis de outra). `Motor::abrir` recusa qualquer outra versão com "versão N não suportada": os formatos 4 e 5, das branches de investigação, não abrem mais. Toda mudança no layout dos bytes sobe a versão.
+`VERSAO = 6` é o formato atual. `Motor::abrir` recusa qualquer outra versão com "versão N não suportada": arquivos de versões anteriores precisam ser construídos de novo. Toda mudança no layout dos bytes sobe a versão.
 
 ## A cascata: de onde vem cada byte
 
 A cascata parte do CSV (77.038.769 B) e liga uma técnica por vez. Cada linha é um arquivo construído de verdade por `cep medir`, e a última é o arquivo final.
+
+![A cascata: de 77 MB a 6,7 MB, uma técnica por vez, com o tamanho depois de cada uma](imagens/infografico-cascata.png)
 
 | # | Etapa | Bytes depois | Ganho da etapa |
 | --: | :-- | --: | --: |
@@ -85,11 +89,19 @@ Do CSV ao arquivo final, o tamanho cai 11,4 vezes. As seções de cada etapa est
 
 ## As técnicas
 
+![Dicionário: muitas etiquetas repetidas à esquerda, poucos potes únicos à direita, cada linha ligada ao seu pote por um número](../imagens/mecanismos/dicionario.jpg)
+
 **Dicionário.** Cada texto distinto (nome de rua, bairro, complemento, município) é guardado uma vez, e a linha guarda só o número dele. O Brasil tem 1,2 milhão de CEPs, mas muito menos nomes de rua distintos: "Rua São José" aparece em centenas de cidades.
+
+![Front-coding: tiras de nomes empilhadas em ordem, com o começo repetido apagado e só o final novo aceso](../imagens/mecanismos/front-coding.jpg)
 
 **Front-coding.** Em ordem alfabética, nomes vizinhos começam igual ("Rua Doutor Antônio…", "Rua Doutor Arnaldo…"). A cada bloco de 16 textos, o primeiro vai inteiro e os outros guardam só quantos caracteres compartilham com o anterior e o final que muda. Na versão por palavra, conta-se palavras inteiras em vez de letras (`dicionario.rs`).
 
+![Huffman: uma árvore em que símbolos frequentes ficam perto da raiz, com códigos curtos, e os raros longe, com códigos longos](../imagens/mecanismos/huffman.jpg)
+
 **Huffman.** Letras frequentes (A, E, espaço) ganham códigos curtos e as raras (K, W), longos: cada caractere sai com pouco mais de 4 bits em vez de 8. O arquivo guarda só os comprimentos dos códigos (Huffman canônico) e a tabela de leitura, de 2¹² entradas, é montada na abertura (`huffman.rs`). Na versão **por palavra**, cada palavra ("RUA", "DOUTOR", "SÃO") vira um símbolo e o texto dela fica uma vez num vocabulário; as letras do vocabulário usam Huffman de ordem 1 (o código depende da letra anterior). O dicionário de ruas usa blocos de 16 textos; os de complemento e bairro, de 4; o de municípios, de 1 (o nome sai cerca de 17 ns mais rápido por 13 KB a mais).
+
+![RLE e bitpack: uma esteira de blocos iguais vira um bloco só com o comprimento da corrida, e números estreitos formam uma parede sem espaço vazio](../imagens/mecanismos/corridas.jpg)
 
 **RLE ou bitpack, escolhido por coluna.** A coluna de ids de cada campo é escrita em vários formatos e fica o menor (`coluna.rs`):
 
@@ -103,7 +115,11 @@ O peso de tempo na escolha é 0 no arquivo final: fica sempre o menor, porque os
 
 **Ordem de ocorrência.** Se o dicionário for numerado na ordem em que os textos aparecem nos CEPs, a linha que traz um texto novo não precisa guardar o id: ele é a quantidade de textos novos antes dela. Um bit por linha diz "novo"; só as linhas que repetem um texto já visto guardam o id. Os ids repetidos vão em tamanho variável: o id ou a distância até o próximo id novo, o que for mais curto (cerca de 16 bits nas ruas, contra cerca de 20 no bitpack; `velhos.rs`). Os nomes mais citados ficam numa tabela pequena de populares.
 
+![As chaves: CEPs vizinhos andam em passos pequenos; guardar o passo leva o custo de 32 bits por CEP para 8,4 com Elias-Fano, 4,5 com lacunas e Huffman e 3,0 com lacunas pelo contexto](imagens/infografico-chaves.png)
+
 **Elias-Fano.** Uma lista crescente de n inteiros menores que u ocupa cerca de n·(2 + log₂(u/n)) bits e responde "em que posição está x?" sem descompactar. Cada valor se divide em bits baixos (num array de largura fixa) e bits altos (em unário). Nas chaves, deu 1.270.368 B, cerca de 8 bits por CEP. No arquivo final, ele indexa as cabeças dos blocos de lacunas e os inícios das corridas.
+
+![Lacunas: em vez de pilares altos com o valor inteiro de cada CEP, só os pequenos degraus entre um CEP e o seguinte](../imagens/mecanismos/lacunas.jpg)
 
 **Lacunas com Huffman (chaves).** Os CEPs de uma cidade andam de 10 em 10, de 1 em 1, de 2 em 2 (lados par e ímpar). Guardar a diferença entre vizinhos com Huffman dá 2 a 4 bits por CEP. A lista vai em blocos de 64 CEPs, cada um com o 1º CEP inteiro (a "cabeça"): a busca acha o bloco e decodifica só ele. Uma 2ª tabela devolve de uma vez a soma de até 4 diferenças curtas, então o bloco anda várias posições por leitura de tabela. Diferenças a partir de 224 viram um símbolo de "número de bits" seguido dos bits.
 
@@ -114,6 +130,10 @@ O peso de tempo na escolha é 0 no arquivo final: fica sempre o menor, porque os
 **Previsão pelo contexto (complemento).** Em complementos como "de 691/692 a 1398/1399", o número depois da barra é quase sempre o anterior + 1 (os dois lados da rua). Esse "/B" previsível vira um byte de controle antes de ir para o dicionário, e a leitura o reconstrói. Só vira marcador o B sem zeros à esquerda e igual a A + 1, então a volta é exata (`complemento.rs`).
 
 ## O caminho de uma consulta
+
+![Para achar 01310-100, o modo arquivo lê 666 bytes de 6.740.232 em quatro passos: chaves 70 B, colunas 177 B, faixa 110 B e textos 309 B](imagens/infografico-consulta.png)
+
+![mmap: de uma prateleira com milhares de páginas, um feixe de luz levanta só as poucas páginas que a consulta precisa](../imagens/mecanismos/mmap.jpg)
 
 `Motor::buscar_em` (modo arquivo) faz as leituras numa ordem pensada para o processador esperar a memória várias vezes ao mesmo tempo, e não uma depois da outra:
 

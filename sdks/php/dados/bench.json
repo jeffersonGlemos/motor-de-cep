@@ -1,0 +1,138 @@
+{
+    "sdk": "php",
+    "linguagem": "PHP 8.5.11 (CLI, NTS, sem JIT)",
+    "ponte": "extensão FFI do PHP",
+    "maquina": "Apple M4 (Mac16,10), 16 GB, macOS 27.2.1",
+    "base": {
+        "ceps": 1209314,
+        "bytes": 6740232
+    },
+    "metodo": "200 mil CEPs sorteados (cep-ffi/examples/consultas.rs), 15 rodadas, mediana; ver sdks/BENCH.md",
+    "rodadas": 15,
+    "consultas": 200000,
+    "medidas": {
+        "vazia": {
+            "valor": 41.7,
+            "unidade": "ns",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        },
+        "numero_memoria": {
+            "valor": 1290.8,
+            "unidade": "ns",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        },
+        "numero_arquivo": {
+            "valor": 2591.1,
+            "unidade": "ns",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        },
+        "texto_memoria": {
+            "valor": 1538.2,
+            "unidade": "ns",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        },
+        "texto_arquivo": {
+            "valor": 3178.6,
+            "unidade": "ns",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        },
+        "carga_memoria": {
+            "valor": 473.1,
+            "unidade": "ms",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        },
+        "reabrir": {
+            "valor": 0.2,
+            "unidade": "µs",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        },
+        "abrir_fechar_arquivo": {
+            "valor": 633.3,
+            "unidade": "µs",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        }
+    },
+    "extras": {
+        "cep_buscar_cru_memoria": {
+            "valor": 550.1,
+            "unidade": "ns",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        },
+        "cep_buscar_cru_arquivo": {
+            "valor": 1639.8,
+            "unidade": "ns",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        },
+        "ffi_cdef": {
+            "valor": 30.1,
+            "unidade": "µs",
+            "conferido": true,
+            "origem": {
+                "commit": "87d58a2",
+                "comando": "sdks/php: php bench/bench.php",
+                "data": "2026-12-15",
+                "fonte": "medicao"
+            }
+        }
+    }
+}

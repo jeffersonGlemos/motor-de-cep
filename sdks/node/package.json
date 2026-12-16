@@ -1,0 +1,36 @@
+{
+  "name": "@motor-de-cep/node",
+  "version": "0.1.0",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/cep.test.js",
+    "bench": "npm run build && node dist/bench/bench.js",
+    "exemplo": "npm run build && node dist/examples/consulta.js"
+  },
+  "license": "MIT",
+  "description": "SDK de Node.js do motor de CEP (sobre a ABI em C do cep-ffi, via koffi)",
+  "dependencies": {
+    "koffi": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist/src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependenciesAoPublicar": {
+    "@motor-de-cep/node-darwin-arm64": "0.1.0",
+    "@motor-de-cep/node-darwin-x64": "0.1.0",
+    "@motor-de-cep/node-linux-x64-gnu": "0.1.0",
+    "@motor-de-cep/node-linux-arm64-gnu": "0.1.0",
+    "@motor-de-cep/node-win32-x64-msvc": "0.1.0"
+  }
+}

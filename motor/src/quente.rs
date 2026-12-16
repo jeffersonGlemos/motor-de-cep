@@ -594,7 +594,7 @@ mod testes {
     fn responde_igual_ao_arquivo() {
         let bytes = base();
         let m = Motor::abrir(&bytes).unwrap();
-        let q = Quente::novo(m.exportar());
+        let q = Quente::novo(m.exportar().unwrap());
         let mut r = Rastro::desligado();
         let (mut sa, mut sb) = (Saida::default(), Saida::default());
         for cep in ceps_teste() {
@@ -617,7 +617,7 @@ mod testes {
     fn lote_igual_a_uma_por_vez() {
         let bytes = base();
         let m = Motor::abrir(&bytes).unwrap();
-        let q = Quente::novo(m.exportar());
+        let q = Quente::novo(m.exportar().unwrap());
         // Ordem embaralhada e tamanhos menores que a esteira.
         let mut ceps = ceps_teste();
         let mut x = 0x9E3779B97F4A7C15u64;

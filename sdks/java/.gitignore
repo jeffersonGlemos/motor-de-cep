@@ -1,0 +1,6 @@
+target/
+
+# Nativos copiados para dentro do JAR na hora de empacotar (não versionar binários).
+src/main/resources/native/**/*.dylib
+src/main/resources/native/**/*.so
+src/main/resources/native/**/*.dll

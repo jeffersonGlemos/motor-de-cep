@@ -867,48 +867,48 @@ fn main() {
             }
         };
     }
-    var!("v0", V0(v0::Quente::novo(m.exportar())));
-    var!("novo", Novo(cep_motor::Quente::novo(m.exportar())));
-    var!("inline", QI::novo(&m.exportar()));
+    var!("v0", V0(v0::Quente::novo(m.exportar().unwrap())));
+    var!("novo", Novo(cep_motor::Quente::novo(m.exportar().unwrap())));
+    var!("inline", QI::novo(&m.exportar().unwrap()));
     var!("baldes+c16", {
-        let x = m.exportar();
+        let x = m.exportar().unwrap();
         let b = base(&x, false);
         let c = c16(&x, &b);
         montar(b, Baldes::novo(&x.ceps), c)
     });
     var!("baldes+c8", {
-        let x = m.exportar();
+        let x = m.exportar().unwrap();
         let b = base(&x, false);
         let c = c8(&x, &b);
         montar(b, Baldes::novo(&x.ceps), c)
     });
     var!("baldes+c8+freq", {
-        let x = m.exportar();
+        let x = m.exportar().unwrap();
         let b = base(&x, true);
         let c = c8(&x, &b);
         montar(b, Baldes::novo(&x.ceps), c)
     });
     var!("bitmap+c8+freq", {
-        let x = m.exportar();
+        let x = m.exportar().unwrap();
         let b = base(&x, true);
         let c = c8(&x, &b);
         montar(b, Bitmap::novo(&x.ceps), c)
     });
     var!("bitmap+c6+freq", {
-        let x = m.exportar();
+        let x = m.exportar().unwrap();
         let b = base(&x, true);
         let c = c6(&x, &b);
         montar(b, Bitmap::novo(&x.ceps), c)
     });
     var!("baldes+c6+freq", {
-        let x = m.exportar();
+        let x = m.exportar().unwrap();
         let b = base(&x, true);
         let c = c6(&x, &b);
         montar(b, Baldes::novo(&x.ceps), c)
     });
 
     // Conferência contra v0: todos os CEPs da base e vizinhos.
-    let ref0 = V0(v0::Quente::novo(m.exportar()));
+    let ref0 = V0(v0::Quente::novo(m.exportar().unwrap()));
     let (mut sa, mut sb) = (Saida::default(), Saida::default());
     for (nome, v, _) in &variantes {
         let mut div = 0;
@@ -967,7 +967,7 @@ fn main() {
         }
     }
     // Só os CEPs que não são linha (gerais, respondidos pela faixa): o caminho raro.
-    let linhas: std::collections::HashSet<u32> = m.exportar().ceps.into_iter().collect();
+    let linhas: std::collections::HashSet<u32> = m.exportar().unwrap().ceps.into_iter().collect();
     let gerais: Vec<u32> = consultas.iter().copied().filter(|c| !linhas.contains(c)).collect();
     println!("consultas a gerais: {} de {}", gerais.len(), consultas.len());
     for (nome, v, _) in &variantes {

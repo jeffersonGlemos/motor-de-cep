@@ -437,7 +437,7 @@ mod testes {
         regs.sort_by_key(|r| r.cep);
         let bytes = construir(&regs, &muns, Tecnicas::todas()).bytes;
         let m = Motor::abrir(&bytes).unwrap();
-        Quente::novo(m.exportar())
+        Quente::novo(m.exportar().unwrap())
     }
 
     /// Lê uma resposta HTTP inteira (cabeçalho + Content-Length) de um leitor com buffer.

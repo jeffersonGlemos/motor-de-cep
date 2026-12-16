@@ -32,6 +32,8 @@ drop(mmap);                                     // o modo em memória tem cópia
 
 ## O arranjo
 
+![Uma consulta no modo em memória: índice, bloco do balde com popcount, linha de 6 bytes e textos; 42 ns por consulta e 18 ns por CEP em esteira](imagens/infografico-memoria.png)
+
 A consulta é uma cadeia de leituras dependentes: cada uma precisa do resultado da anterior. O arranjo foi medido contra a hierarquia de memória do Apple M4 (linha de cache de 128 B, L2 de 16 MB por grupo de núcleos, páginas de 16 KB) para que cada degrau seja pequeno, caiba no L2 e não tenha desvio que dependa do dado lido. Um desvio previsto errado joga fora o trabalho que o processador vinha adiantando.
 
 ```mermaid
@@ -51,6 +53,9 @@ flowchart LR
 3. **Textos por frequência de uso.** Cada arena guarda os textos mais usados primeiro, no formato `[tamanho: 1 byte][bytes]`. Como 55% das consultas pedem um logradouro usado por 2 ou mais CEPs, esses 105 mil textos ficam em 2,3 MB quentes no cache, em vez de espalhados por 15 MB.
 4. **Cópia sem desvio.** `push_str` faz o `memcpy` escolher o caminho pelo tamanho do texto, que acabou de chegar da memória, e o processador para e espera. Aqui a cópia é sempre de 64 bytes (as arenas têm 64 bytes de folga no fim) e só o raro texto maior tem um 2º passo. Sozinha, essa mudança tirou cerca de 40% do tempo da consulta.
 5. **Lote em esteira** (`buscar_lote`, `buscar_lote_em`). Cinco estágios, cada um 6 CEPs atrás do anterior: 0 pré-busca o índice; 1 lê o índice e pré-busca o bloco; 2 acha a linha e pré-busca a linha; 3 lê a linha e o trio e pré-busca os três textos; 4 entrega. Cada leitura encontra o dado já a caminho, e as faltas de cache de várias consultas correm juntas. É o que leva de 42 para 18 ns por CEP.
+
+   ![A esteira: cinco estágios, cada um 6 CEPs atrás do anterior; em lote com prefetch, 18 ns por CEP](imagens/infografico-esteira.png)
+
 6. **Atalho nas faixas.** CEPs gerais e inexistentes caem nas faixas. `atalho[cep >> 14]` diz quantas faixas começam antes daquele trecho de 16.384 CEPs, e a busca anda só as poucas faixas que começam dentro dele. Antes era uma busca binária de 13 passos numa tabela quase sempre fora do cache (~120 ns), o que puxava o p99 para cima.
 
 ### Medido e descartado

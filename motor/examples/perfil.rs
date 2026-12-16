@@ -34,7 +34,7 @@ fn main() {
     println!("EF + colunas + faixa:     {:.0} ns", t.elapsed().as_nanos() as f64 / q.len() as f64);
 
     let t = Instant::now();
-    let quente = cep_motor::Quente::novo(m.exportar());
+    let quente = cep_motor::Quente::novo(m.exportar().unwrap());
     println!("carga em memória:         {:.0} ms, {:.1} MB", t.elapsed().as_secs_f64() * 1e3, quente.memoria() as f64 / 1e6);
     for &c in &q[..100_000] { std::hint::black_box(quente.buscar(c)); }
     let t = Instant::now();

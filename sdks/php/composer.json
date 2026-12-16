@@ -1,0 +1,33 @@
+{
+    "name": "cep-interativo/cep",
+    "description": "SDK PHP do motor de CEP (ABI em C do cep-ffi via extensão FFI): consulta local de CEP num arquivo .cep mapeado em memória.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["cep", "correios", "endereco", "ffi"],
+    "require": {
+        "php": ">=8.2",
+        "ext-ffi": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Cep\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Cep\\Testes\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "bench": "php bench/bench.php",
+        "cabecalho": "php bin/gerar-cabecalho.php",
+        "cabecalho:conferir": "php bin/gerar-cabecalho.php --conferir"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

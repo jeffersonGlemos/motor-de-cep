@@ -20,7 +20,7 @@ Todos os CEPs do Brasil num único arquivo, consultado em nanossegundos, com est
 
 ## O que é
 
-Um motor de CEP escrito em Rust. Ele coloca a base nacional (OpenCEP 2.0.1, com dados dos Correios) num arquivo `.cep` de **6.740.232 bytes** e responde a uma consulta lendo só algumas centenas de bytes desse arquivo. A **página interativa** mostra o caminho de uma busca, quanto cada técnica economiza e a comparação com um CSV e com o PostgreSQL.
+Um motor de CEP escrito em Rust. Ele coloca a base nacional (OpenCEP 2.0.1, com dados dos Correios) num arquivo `.cep` de **6.740.232 bytes** e responde a uma consulta lendo só algumas centenas de bytes desse arquivo. A **página interativa** mostra o caminho de uma busca, quanto cada técnica economiza e a comparação com um CSV, o PostgreSQL, o DuckDB e o ClickHouse.
 
 O repositório traz o código, a página, os roteiros de medição e as evidências. A base de CEPs **não** vem junto: um comando baixa do OpenCEP e reproduz tudo ([dados e direitos](dados-e-direitos.md)).
 
@@ -59,7 +59,7 @@ Medidos em 2026-12-12 num Apple M4. Cada número aponta para o arquivo de evidê
 - **Colunas com dicionário:** cada texto distinto é guardado uma vez; a linha guarda um número.
 - **Front-coding e Huffman:** nomes em ordem guardam só o que muda; letras e palavras comuns ganham códigos curtos.
 - **RLE, bitpack e corridas:** cada coluna escolhe a compressão que a deixa menor.
-- **Elias-Fano e lacunas:** a lista de CEPs vira os passos de um para o seguinte, a cerca de 3 bits por CEP.
+- **Elias-Fano e lacunas:** a lista de CEPs vira os passos de um para o seguinte, com cerca de 3 bits por CEP depois do Huffman nas lacunas.
 - **Faixas de município:** a cidade sai da faixa de CEPs, sem uma coluna própria.
 - **mmap ou memória:** consulta direto do arquivo, ou de um arranjo de 29 MB feito para o cache do processador.
 
