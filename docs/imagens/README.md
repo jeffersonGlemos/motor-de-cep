@@ -1,3 +1,9 @@
+---
+title: Imagens
+nav_exclude: true
+permalink: /imagens/
+---
+
 # Imagens
 
 Ilustrações, infográficos e capturas usados no README e no site. Os infográficos são gerados a partir dos dados medidos; nenhum número é digitado à mão.

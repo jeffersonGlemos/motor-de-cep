@@ -1,4 +1,5 @@
 ---
+permalink: /evidencias/
 title: "Evidências"
 nav_order: 9
 ---

@@ -1,4 +1,5 @@
 ---
+permalink: /benchmarks/
 title: "Benchmarks"
 nav_order: 5
 ---
