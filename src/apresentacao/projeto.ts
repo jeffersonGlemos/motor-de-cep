@@ -1,6 +1,5 @@
 // Apresentação do projeto (?apresentacao=projeto): a história do banco de dados ao motor, com os
 // números medidos em dados/bancos.json, seguida dos melhores quadros do modo de vídeo.
-// O roteiro de fala, slide a slide, está em docs/apresentacao/roteiro.md.
 import type { Dados, ItemBanco, Medida } from "../tipos";
 import { selo } from "../componentes/selo";
 import { formatarBytes, formatarInteiro, formatarPercentual, formatarTempo, formatarVezes } from "../formato";

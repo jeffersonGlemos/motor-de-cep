@@ -32,4 +32,4 @@ Geradas com o Gemini (Nano Banana) pelo Antigravity CLI, em 16:9, no mesmo estil
 
 ## Capturas
 
-`pagina-consulta.jpg` e `slide-*.jpg` são capturas da página interativa e da apresentação, usadas no README e em [apresentação](../apresentacao/README.md).
+`pagina-consulta.jpg` é uma captura da página interativa, usada no README.

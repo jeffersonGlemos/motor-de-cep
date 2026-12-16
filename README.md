@@ -24,7 +24,6 @@
   <a href="docs/comecar.md">🚀 Reproduzir</a> ·
   <a href="docs/arquitetura/README.md">🧩 Arquitetura</a> ·
   <a href="sdks/README.md">🔌 SDKs</a> ·
-  <a href="docs/apresentacao/README.md">🎬 Apresentação</a> ·
   <a href="docs/dados-e-direitos.md">⚖️ Dados e direitos</a>
 </p>
 
@@ -146,15 +145,6 @@ npm install && npm run dev   # a página, em http://localhost:5173
 
 O motor também é uma biblioteca em C ([`cep-ffi`](cep-ffi/README.md)), com SDKs finos para **C#**, **Java**, **Node.js** e **PHP** em [`sdks/`](sdks/README.md). Todos abrem a mesma base, guardam uma cópia só por processo e trocam a base sem derrubar consultas em andamento. Os pacotes ainda não foram publicados: a publicação no NuGet, no Maven Central, no npm e no Packagist vem numa próxima etapa. Por enquanto, compile a partir deste repositório.
 
-## 🎬 Apresentação
-
-| | |
-| :-: | :-: |
-| <img src="docs/imagens/slide-colunar.jpg" alt="Slide: banco por linhas e banco por colunas" width="400"> | <img src="docs/imagens/slide-tamanhos.jpg" alt="Slide: tamanho em disco de cada opção" width="400"> |
-| <img src="docs/imagens/slide-memoria.jpg" alt="Slide: dois jeitos de consultar a mesma base" width="400"> | <img src="docs/imagens/slide-velocidade.jpg" alt="Slide: tempo de uma consulta por CEP" width="400"> |
-
-São 21 slides gerados a partir da própria página, com o roteiro de fala nas notas: [PowerPoint](docs/apresentacao/motor-de-cep.pptx) · [roteiro](docs/apresentacao/roteiro.md). Na página, use `?apresentacao=projeto`.
-
 ## 📂 Estrutura
 
 <p align="center">
@@ -171,8 +161,8 @@ São 21 slides gerados a partir da própria página, com o roteiro de fala nas n
 ├── sdks/            SDKs de C#, Java, Node.js e PHP sobre a ABI, com benchmarks
 ├── dados/           JSON da página: agregados e 11 CEPs de exemplo
 ├── tests/, e2e/     Vitest e Playwright
-├── scripts/         infográficos e PowerPoint da apresentação
-└── docs/            site do projeto: arquitetura, benchmarks, evidências, apresentação
+├── scripts/         infográficos (Playwright)
+└── docs/            site do projeto: arquitetura, benchmarks e evidências
 ```
 
 ## 🛠️ Desenvolvimento
@@ -181,7 +171,6 @@ São 21 slides gerados a partir da própria página, com o roteiro de fala nas n
 cargo test --release --manifest-path motor/Cargo.toml   # motor
 npm run verify                                           # tipos, Vitest e Playwright
 npm run demo                                             # recompila a página publicada em docs/demo/
-scripts/apresentacao_pptx.sh                             # refaz o PowerPoint
 node scripts/infograficos.mjs                            # refaz os infográficos do benchmark
 ```
 

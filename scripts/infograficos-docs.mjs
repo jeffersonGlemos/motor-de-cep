@@ -362,10 +362,10 @@ const repo = pagina(
     ${caixa("<code>sdks/</code>", "C#, Java, Node.js e PHP sobre a ABI, com testes e benchmarks")}
     ${caixa("<code>src/</code>, <code>index.html</code>", "a página interativa (Vite + TypeScript, sem framework)")}
     ${caixa("<code>dados/</code>", "os JSON da página, gerados das medições")}
-    ${caixa("<code>docs/</code>", "o site: arquitetura, benchmarks, evidências e apresentação")}
+    ${caixa("<code>docs/</code>", "o site: arquitetura, benchmarks e evidências")}
     ${caixa("<code>reproduzir.sh</code>", "base → arquivo → conferência → medição → dados da página", "", true)}
     ${caixa("<code>tests/</code>, <code>e2e/</code>", "Vitest e Playwright; <code>npm run verify</code> roda tudo")}
-    ${caixa("<code>scripts/</code>", "infográficos (Playwright) e o PowerPoint da apresentação")}
+    ${caixa("<code>scripts/</code>", "infográficos gerados dos dados medidos (Playwright)")}
   </div>`,
   `A base de CEPs não vem no repositório: o reproduzir.sh baixa do OpenCEP para ./dados-opencep, fora do git (veja docs/dados-e-direitos.md).`,
 );

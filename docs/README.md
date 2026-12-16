@@ -14,8 +14,7 @@ Tudo sobre o motor de CEP: como reproduzir, como o arquivo de 6,7 MB funciona po
 | 4 | [Evidências](evidencias/README.md) | As saídas brutas de cada medição e as capturas da página, por data. |
 | 5 | [Guia do motor](motor.md) | A linha de comando `cep` e o uso como biblioteca Rust. |
 | 6 | [ABI em C](../cep-ffi/README.md) e [SDKs](../sdks/README.md) | A biblioteca `libcep` e os SDKs de C#, Java, Node.js e PHP, com benchmarks por linguagem. |
-| 7 | [Apresentação](apresentacao/README.md) | Os 21 slides, o PowerPoint e o roteiro de fala. |
-| 8 | [Dados e direitos](dados-e-direitos.md) | De onde vêm os dados e o que o repositório não distribui. |
+| 7 | [Dados e direitos](dados-e-direitos.md) | De onde vêm os dados e o que o repositório não distribui. |
 
 ## Pastas
 
@@ -24,7 +23,6 @@ Tudo sobre o motor de CEP: como reproduzir, como o arquivo de 6,7 MB funciona po
 | [`arquitetura/`](arquitetura/README.md) | Documentos técnicos e os infográficos deles (`arquitetura/imagens/`). |
 | [`benchmarks/`](benchmarks/README.md) | O documento de benchmarks. |
 | [`evidencias/`](evidencias/README.md) | Medições e capturas, com a data no nome. Arquivos não são editados depois de gravados. |
-| [`apresentacao/`](apresentacao/README.md) | PowerPoint e roteiro. |
 | [`imagens/`](imagens/README.md) | Ilustrações, infográficos e capturas usados no README e no site. |
 | [`demo/`](demo/) | A página interativa compilada (`npm run demo`), publicada junto com o site. |
 
